@@ -1,0 +1,31 @@
+---
+import { formatDate, readingTime, slugFromId } from '../lib/content';
+
+interface Props {
+  id: string;
+  title: string;
+  description: string;
+  category: string;
+  author: string;
+  authorRole: string;
+  pubDate: Date;
+  body?: string;
+}
+
+const { id, title, description, category, author, authorRole, pubDate, body } = Astro.props;
+const href = `/articles/${slugFromId(id)}`;
+---
+
+<article class="article-card" data-category={category}>
+  <div class="badge-row">
+    <span class="badge">{category}</span>
+  </div>
+  <h3><a href={href}>{title}</a></h3>
+  <p>{description}</p>
+  <div class="meta">
+    <span>{author}</span>
+    <span>{authorRole}</span>
+    <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+    <span>{readingTime(body)}</span>
+  </div>
+</article>

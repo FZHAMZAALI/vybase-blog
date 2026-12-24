@@ -1,0 +1,89 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, isoDate, readingTime, slugFromId } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles', ({ data }) => !data.draft);
+  return articles.map((article) => ({
+    params: { slug: slugFromId(article.id) },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+const slug = slugFromId(article.id);
+const canonicalPath = `/articles/${slug}`;
+const canonical = new URL(canonicalPath, Astro.site).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: article.data.title,
+  description: article.data.description,
+  datePublished: isoDate(article.data.pubDate),
+  dateModified: isoDate(article.data.updatedDate ?? article.data.pubDate),
+  author: {
+    '@type': 'Person',
+    name: article.data.author,
+    jobTitle: article.data.authorRole,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Vybase',
+    url: 'https://vybase.in',
+  },
+  mainEntityOfPage: canonical,
+  url: canonical,
+};
+---
+
+<BaseLayout
+  title={article.data.title}
+  description={article.data.description}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  publishedTime={isoDate(article.data.pubDate)}
+  jsonLd={jsonLd}
+>
+  <article class="reading">
+    <header class="article-header">
+      <div class="badge-row">
+        <a class="badge" href={`/articles?category=${article.data.category}`}>{article.data.category}</a>
+      </div>
+      <h1>{article.data.title}</h1>
+      <p class="lede">{article.data.description}</p>
+      <div class="meta">
+        <span>{article.data.author}</span>
+        <span>{article.data.authorRole}</span>
+        <time datetime={isoDate(article.data.pubDate)}>{formatDate(article.data.pubDate)}</time>
+        <span>{readingTime(article.body)}</span>
+      </div>
+      {article.data.cover && (
+        <figure class="cover">
+          <img src={article.data.cover} alt={article.data.coverAlt ?? article.data.title} />
+        </figure>
+      )}
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <aside class="author-card">
+      <strong>Hamza Ali</strong>
+      <span>Founder & CEO at Zyvraon</span>
+      <span>Gorakhpur, India · @fzhamzaali</span>
+    </aside>
+
+    <aside class="cta-card">
+      <h2>Start building on Vybase</h2>
+      <p>Create a project, connect Auth, Postgres, and Storage, or point your AI editor at the Remote MCP server.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="https://vybase.in">Start Building</a>
+        <a class="btn btn-secondary" href="https://docs.vybase.in/ai-mcp">Read the MCP docs</a>
+      </div>
+    </aside>
+  </article>
+</BaseLayout>

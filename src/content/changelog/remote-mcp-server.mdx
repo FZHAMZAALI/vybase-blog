@@ -1,0 +1,24 @@
+---
+title: Remote MCP Server
+description: Connect Claude, ChatGPT, Cursor, and other MCP clients to Vybase at https://api.vybase.in/mcp with 40+ tools.
+pubDate: 2026-12-20
+types:
+  - New
+areas:
+  - MCP
+  - Console
+whatsNew: Vybase ships a first-class Remote MCP server at https://api.vybase.in/mcp. Claude, ChatGPT, Cursor, VS Code, and other MCP clients can connect with OAuth 2.1 and operate a project through 40+ tools, including project setup, Auth, Database, Storage, hosting, and Android builds.
+whyItMatters: AI coding tools can write an app quickly, then stall on backend setup. The Remote MCP server lets those tools create and configure a Vybase project after you sign in and approve access, with actions recorded so recent changes can be reviewed.
+docsUrl: https://docs.vybase.in/ai-mcp
+usageLang: json
+usage: |
+  {
+    "mcpServers": {
+      "vybase": {
+        "url": "https://api.vybase.in/mcp"
+      }
+    }
+  }
+---
+
+Add the connector in Claude or ChatGPT, or paste the config above into Cursor, VS Code, or Claude Desktop. Review the selected project and requested permissions before you allow access.
