@@ -1,0 +1,60 @@
+# Vybase Blog — Full Reference
+
+> Official newsroom, engineering blog, and product changelog for Vybase.
+> Canonical site: https://blog.vybase.in/
+> Product: https://vybase.in/
+> Short LLM index: https://blog.vybase.in/llms.txt
+
+## What Vybase is
+
+Vybase (https://vybase.in) is a backend and hosting platform for apps built with AI. It is built by Zyvraon (Zyvraon Terminals Pvt Ltd), founded by Hamza Ali (@fzhamzaali) in Gorakhpur, India.
+
+The platform provides:
+
+- Authentication
+- PostgreSQL database
+- File storage
+- Edge/static hosting
+- Remote MCP server at https://api.vybase.in/mcp, using OAuth 2.1 + PKCE, with 40+ tools
+
+## Plans
+
+- Free: ₹0/mo — 10 projects, never paused for inactivity, 2 GB files, 1 GB database, no credit card
+- Launch: ₹299/mo
+- Pro: ₹499/mo
+- Studio: ₹1,999/mo
+
+## Pages on this blog
+
+- Home: https://blog.vybase.in/
+- Articles: https://blog.vybase.in/articles/
+- Changelog: https://blog.vybase.in/changelog/
+- Articles RSS: https://blog.vybase.in/rss.xml
+- Changelog RSS: https://blog.vybase.in/changelog/rss.xml
+- Sitemap index: https://blog.vybase.in/sitemap-index.xml
+- Sitemap: https://blog.vybase.in/sitemap.xml
+- Robots: https://blog.vybase.in/robots.txt
+
+## Articles
+
+- [Introducing Vybase](https://blog.vybase.in/articles/introducing-vybase/) — 22 December 2026, Launch. Vybase is the backend platform from Zyvraon — Postgres, Auth, Storage, and a Remote MCP server — built by Hamza Ali in Gorakhpur, India.
+
+## Changelog
+
+- Never-Pausing Free Tier (18 December 2026): The Vybase Free plan is ₹0/mo with 10 projects, 2 GB files, and 1 GB database. Free projects are never paused for inactivity, and no credit card is required. Paid plans are Launch at ₹299/mo, Pro at ₹499/mo, and Studio at ₹1,999/mo.
+- Remote MCP Server (20 December 2026): Connect Claude, ChatGPT, Cursor, and other MCP clients to Vybase at https://api.vybase.in/mcp with OAuth 2.1 and 40+ tools.
+- Official Vybase SDKs and CLI (12 December 2026): Official SDKs and CLI are available as vybase-js, vybase-python, vybase-flutter, and cli on GitHub (https://github.com/vybase).
+
+## Official links
+
+- Product: https://vybase.in
+- Console: https://console.vybase.in
+- Docs: https://docs.vybase.in
+- Blog: https://blog.vybase.in
+- GitHub: https://github.com/vybase
+- Hashnode: https://vybase.hashnode.dev
+- DEV Community: https://dev.to/vybase
+- Medium: https://medium.com/@vybase.in
+- Peerlist: https://peerlist.io/vybase
+- Instagram: https://instagram.com/vybase.in
+- Support: support@zyvraone.site
