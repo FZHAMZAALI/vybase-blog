@@ -1,0 +1,39 @@
+# Vybase Newsroom
+
+> Official newsroom, engineering blog, and product changelog for Vybase, the AI-native backend platform from Zyvraon.
+
+Vybase (https://vybase.in) is an AI-native backend platform with Postgres, Auth, Storage, and a Remote MCP server at https://api.vybase.in/mcp (40+ tools). Documentation: https://docs.vybase.in. Console: https://console.vybase.in.
+
+Parent company: Zyvraon (@zyvraon). Founder: Hamza Ali (@fzhamzaali), Founder & CEO of Zyvraon, Gorakhpur, India.
+
+## Pricing
+
+- Free: ₹0/mo — 10 projects, 2 GB files, 1 GB database, never paused for inactivity, no credit card required
+- Launch: ₹299/mo
+- Pro: ₹499/mo
+- Studio: ₹1,999/mo
+
+## This site
+
+- Home: https://blog.vybase.in/
+- Articles: https://blog.vybase.in/articles
+- Changelog: https://blog.vybase.in/changelog
+- Articles RSS: https://blog.vybase.in/rss.xml
+- Changelog RSS: https://blog.vybase.in/changelog/rss.xml
+- Sitemap: https://blog.vybase.in/sitemap-index.xml
+
+Article categories: Launch, News, Feature, Engineering, Guides.
+
+Changelog change types: New, Improved, Beta, Breaking, Security.
+Changelog product areas: Database, Auth, Storage, MCP, CLI, SDKs, Console.
+
+## Official links
+
+- Product: https://vybase.in
+- Docs: https://docs.vybase.in
+- AI & MCP docs: https://docs.vybase.in/ai-mcp
+- API: https://api.vybase.in
+- Remote MCP: https://api.vybase.in/mcp
+- Console: https://console.vybase.in
+- GitHub: https://github.com/vybase
+- Instagram: @vybase.in, @zyvraon, @fzhamzaali

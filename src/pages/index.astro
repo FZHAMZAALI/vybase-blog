@@ -1,0 +1,99 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import ChangelogCard from '../components/ChangelogCard.astro';
+import { formatDate, readingTime, slugFromId, sortByDateDesc } from '../lib/content';
+
+const articles = sortByDateDesc(
+  await getCollection('articles', ({ data }) => !data.draft),
+);
+const changelog = sortByDateDesc(
+  await getCollection('changelog', ({ data }) => !data.draft),
+);
+
+const featured = articles.find((article) => article.data.featured) ?? articles[0];
+const latestChangelog = changelog.slice(0, 3);
+---
+
+<BaseLayout
+  title="Vybase Blog"
+  description="Official Vybase newsroom, engineering blog, and product changelog from Zyvraon."
+  canonicalPath="/"
+>
+  <section class="hero wrap">
+    <p class="eyebrow">Newsroom</p>
+    <h1>Vybase Blog</h1>
+    <p class="lede">
+      Product launches, engineering notes, and the changelog for Vybase — the AI-native backend
+      platform from Zyvraon.
+    </p>
+  </section>
+
+  {featured && (
+    <section class="wrap">
+      <article class="featured-card">
+        <div class="badge-row">
+          <span class="badge">{featured.data.category}</span>
+          <span class="badge badge-neutral">Featured</span>
+        </div>
+        <h2>
+          <a href={`/articles/${slugFromId(featured.id)}`}>{featured.data.title}</a>
+        </h2>
+        <p>{featured.data.description}</p>
+        <div class="meta">
+          <span>{featured.data.author}</span>
+          <span>{featured.data.authorRole}</span>
+          <time datetime={featured.data.pubDate.toISOString()}>{formatDate(featured.data.pubDate)}</time>
+          <span>{readingTime(featured.body)}</span>
+        </div>
+      </article>
+    </section>
+  )}
+
+  <section class="section wrap">
+    <div class="section-head">
+      <h2>Latest Articles & News</h2>
+      <a href="/articles">View all articles</a>
+    </div>
+    <div class="grid">
+      {articles.map((article) => (
+        <ArticleCard
+          id={article.id}
+          title={article.data.title}
+          description={article.data.description}
+          category={article.data.category}
+          author={article.data.author}
+          authorRole={article.data.authorRole}
+          pubDate={article.data.pubDate}
+          body={article.body}
+        />
+      ))}
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <h2>Latest in Changelog</h2>
+      <a href="/changelog">Open changelog</a>
+    </div>
+    <div class="timeline compact-timeline">
+      {latestChangelog.map((entry) => (
+        <div class="timeline-item">
+          <ChangelogCard
+            id={entry.id}
+            title={entry.data.title}
+            description={entry.data.description}
+            pubDate={entry.data.pubDate}
+            types={entry.data.types}
+            areas={entry.data.areas}
+            whatsNew={entry.data.whatsNew}
+            whyItMatters={entry.data.whyItMatters}
+            docsUrl={entry.data.docsUrl}
+            compact
+          />
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

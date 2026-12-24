@@ -1,0 +1,85 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { ARTICLE_CATEGORIES, sortByDateDesc } from '../../lib/content';
+
+const articles = sortByDateDesc(
+  await getCollection('articles', ({ data }) => !data.draft),
+);
+---
+
+<BaseLayout
+  title="Articles"
+  description="Vybase articles, launches, engineering notes, and news."
+  canonicalPath="/articles"
+>
+  <section class="hero wrap">
+    <p class="eyebrow">Articles</p>
+    <h1 class="page-title">Articles & News</h1>
+    <p class="lede">Launches, product notes, engineering write-ups, and guides from the Vybase team.</p>
+  </section>
+
+  <section class="wrap" style="padding-bottom: 4rem;">
+    <div class="filter-bar" role="toolbar" aria-label="Filter articles by category">
+      <button class="filter-pill" type="button" data-filter="All" aria-pressed="true">All</button>
+      {ARTICLE_CATEGORIES.map((category) => (
+        <button class="filter-pill" type="button" data-filter={category} aria-pressed="false">
+          {category}
+        </button>
+      ))}
+    </div>
+
+    <div class="grid" id="article-grid">
+      {articles.map((article) => (
+        <ArticleCard
+          id={article.id}
+          title={article.data.title}
+          description={article.data.description}
+          category={article.data.category}
+          author={article.data.author}
+          authorRole={article.data.authorRole}
+          pubDate={article.data.pubDate}
+          body={article.body}
+        />
+      ))}
+    </div>
+    <p class="empty-state" id="article-empty" hidden>No articles in this category yet.</p>
+  </section>
+</BaseLayout>
+
+<script>
+  const pills = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter-pill'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('#article-grid [data-category]'));
+  const empty = document.getElementById('article-empty');
+  const valid = new Set(['All', 'Launch', 'News', 'Feature', 'Engineering', 'Guides']);
+
+  function applyFilter(category: string) {
+    const selected = valid.has(category) ? category : 'All';
+    let visible = 0;
+
+    for (const pill of pills) {
+      pill.setAttribute('aria-pressed', String(pill.dataset.filter === selected));
+    }
+
+    for (const card of cards) {
+      const match = selected === 'All' || card.dataset.category === selected;
+      card.hidden = !match;
+      if (match) visible += 1;
+    }
+
+    if (empty) empty.hidden = visible > 0;
+
+    const url = new URL(window.location.href);
+    if (selected === 'All') url.searchParams.delete('category');
+    else url.searchParams.set('category', selected);
+    window.history.replaceState({}, '', url);
+  }
+
+  for (const pill of pills) {
+    pill.addEventListener('click', () => applyFilter(pill.dataset.filter ?? 'All'));
+  }
+
+  const initial = new URLSearchParams(window.location.search).get('category') ?? 'All';
+  applyFilter(initial);
+</script>

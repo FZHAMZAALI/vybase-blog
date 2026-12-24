@@ -1,0 +1,50 @@
+---
+title: Introducing Vybase
+description: Vybase is the AI-native backend platform from Zyvraon — Postgres, Auth, Storage, and a Remote MCP server — built by Hamza Ali in Gorakhpur, India.
+pubDate: 2026-12-22
+category: Launch
+author: Hamza Ali
+authorRole: Founder & CEO at Zyvraon
+featured: true
+---
+
+Vybase is the official backend platform for people who build apps with AI tools and still need a real production stack. It is made by [Zyvraon](https://vybase.in), the company I founded in Gorakhpur, India.
+
+The product is simple to describe and hard to get right: give an app Postgres, Auth, Storage, and a way for Claude, ChatGPT, and Cursor to operate that backend safely. Vybase puts those pieces behind one project, one console, and one API at [https://api.vybase.in](https://api.vybase.in).
+
+## Why we built it
+
+Most teams still assemble a backend from separate vendors: a database here, authentication there, object storage somewhere else, and a deploy pipeline on top. AI coding tools made that gap more obvious. A model can write the app in an afternoon, then stall on keys, redirect URLs, bucket rules, and a database that was never created.
+
+Vybase is the missing half of that workflow. You can start in the [Console](https://console.vybase.in), wire an SDK, or connect an editor to the Remote MCP server at [https://api.vybase.in/mcp](https://api.vybase.in/mcp). The same project serves the browser, a Flutter app, a Python server, and an AI assistant.
+
+## What ships in the platform
+
+**Postgres.** Each project can use a SQL database with tables, joins, constraints, and a console SQL editor, alongside document collections for apps that want a simpler data model.
+
+**Auth.** Hosted login, email, OTP, Google, and session handling live in the same project as the data those users own.
+
+**Storage.** Buckets hold files and images, with public and private access and URL-based image resizing.
+
+**Remote MCP.** The connector at `https://api.vybase.in/mcp` exposes 40+ tools so an AI client can create a project, turn on sign-in, manage collections, and deploy a site after you approve access.
+
+Official client libraries live on GitHub: [`vybase-js`](https://github.com/vybase/vybase-js), [`vybase-python`](https://github.com/vybase/vybase-python), [`vybase-flutter`](https://github.com/vybase/vybase-flutter), and the [`cli`](https://github.com/vybase/cli).
+
+```js
+import { createClient } from "@vybase/js";
+
+const vybase = createClient("https://api.vybase.in", "pk_REPLACE_ME");
+await vybase.auth.signInWithHostedPage();
+```
+
+## Pricing that stays predictable
+
+Vybase starts free. The Free plan is **₹0/mo** and includes **10 projects**, **2 GB** of files, and **1 GB** of database storage. Free projects are never paused for inactivity, and no credit card is required.
+
+Paid plans are Launch at **₹299/mo**, Pro at **₹499/mo**, and Studio at **₹1,999/mo**.
+
+## Who is behind Vybase
+
+Vybase is a Zyvraon product. I am Hamza Ali (`@fzhamzaali`), Founder & CEO of Zyvraon, based in Gorakhpur, India. You can follow the work on Instagram at `@vybase.in`, `@zyvraon`, and `@fzhamzaali`, and on GitHub at [github.com/vybase](https://github.com/vybase).
+
+This newsroom is where we will publish launches, engineering notes, and the product changelog. Start with the [AI & MCP docs](https://docs.vybase.in/ai-mcp), or open [vybase.in](https://vybase.in) and create a project.

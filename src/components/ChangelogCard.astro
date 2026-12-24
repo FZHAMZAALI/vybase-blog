@@ -1,0 +1,73 @@
+---
+import { formatDate, slugFromId } from '../lib/content';
+
+interface Props {
+  id: string;
+  title: string;
+  description: string;
+  pubDate: Date;
+  types: string[];
+  areas: string[];
+  whatsNew: string;
+  whyItMatters: string;
+  docsUrl: string;
+  usage?: string;
+  compact?: boolean;
+}
+
+const {
+  id,
+  title,
+  description,
+  pubDate,
+  types,
+  areas,
+  whatsNew,
+  whyItMatters,
+  docsUrl,
+  usage,
+  compact = false,
+} = Astro.props;
+
+const href = `/changelog#${slugFromId(id)}`;
+---
+
+<article
+  class="changelog-card"
+  id={compact ? undefined : slugFromId(id)}
+  data-types={types.join(',')}
+  data-areas={areas.join(',')}
+>
+  <div class="meta">
+    <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+  </div>
+  <div class="badge-row">
+    {types.map((type) => <span class="badge">{type}</span>)}
+    {areas.map((area) => <span class="badge badge-neutral">{area}</span>)}
+  </div>
+  <h2>
+    {compact ? <a href={href}>{title}</a> : title}
+  </h2>
+  <p>{description}</p>
+  {!compact && (
+    <>
+      <div class="changelog-block">
+        <h3>What's new</h3>
+        <p>{whatsNew}</p>
+      </div>
+      {usage && (
+        <div class="changelog-block">
+          <h3>Usage</h3>
+          <pre class="usage-block"><code>{usage}</code></pre>
+        </div>
+      )}
+      <div class="changelog-block">
+        <h3>Why it matters</h3>
+        <p>{whyItMatters}</p>
+      </div>
+      <p>
+        <a href={docsUrl}>Docs</a>
+      </p>
+    </>
+  )}
+</article>

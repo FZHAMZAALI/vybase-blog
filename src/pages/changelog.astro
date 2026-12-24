@@ -1,0 +1,112 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ChangelogCard from '../components/ChangelogCard.astro';
+import { CHANGELOG_AREAS, CHANGELOG_TYPES, sortByDateDesc } from '../lib/content';
+
+const entries = sortByDateDesc(
+  await getCollection('changelog', ({ data }) => !data.draft),
+);
+---
+
+<BaseLayout
+  title="Changelog"
+  description="Vybase product changelog: new features, improvements, and platform updates."
+  canonicalPath="/changelog"
+>
+  <section class="hero wrap">
+    <p class="eyebrow">Product</p>
+    <h1 class="page-title">Changelog</h1>
+    <p class="lede">Dated product updates across Database, Auth, Storage, MCP, CLI, SDKs, and Console.</p>
+  </section>
+
+  <section class="wrap" style="padding-bottom: 4rem;">
+    <div class="filter-bar" aria-label="Filter changelog">
+      <div>
+        <div class="eyebrow">Change type</div>
+        <div class="badge-row" id="type-filters">
+          <button class="filter-pill" type="button" data-type="All" aria-pressed="true">All</button>
+          {CHANGELOG_TYPES.map((type) => (
+            <button class="filter-pill" type="button" data-type={type} aria-pressed="false">{type}</button>
+          ))}
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow">Product area</div>
+        <div class="badge-row" id="area-filters">
+          <button class="filter-pill" type="button" data-area="All" aria-pressed="true">All</button>
+          {CHANGELOG_AREAS.map((area) => (
+            <button class="filter-pill" type="button" data-area={area} aria-pressed="false">{area}</button>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline" id="changelog-timeline">
+      {entries.map((entry) => (
+        <div class="timeline-item" data-types={entry.data.types.join(',')} data-areas={entry.data.areas.join(',')}>
+          <ChangelogCard
+            id={entry.id}
+            title={entry.data.title}
+            description={entry.data.description}
+            pubDate={entry.data.pubDate}
+            types={entry.data.types}
+            areas={entry.data.areas}
+            whatsNew={entry.data.whatsNew}
+            whyItMatters={entry.data.whyItMatters}
+            docsUrl={entry.data.docsUrl}
+            usage={entry.data.usage}
+          />
+        </div>
+      ))}
+    </div>
+    <p class="empty-state" id="changelog-empty" hidden>No changelog entries match these filters.</p>
+  </section>
+</BaseLayout>
+
+<script>
+  const typeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-type]'));
+  const areaButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-area]'));
+  const items = Array.from(document.querySelectorAll<HTMLElement>('#changelog-timeline .timeline-item'));
+  const empty = document.getElementById('changelog-empty');
+
+  let selectedType = 'All';
+  let selectedArea = 'All';
+
+  function applyFilters() {
+    let visible = 0;
+
+    for (const button of typeButtons) {
+      button.setAttribute('aria-pressed', String(button.dataset.type === selectedType));
+    }
+    for (const button of areaButtons) {
+      button.setAttribute('aria-pressed', String(button.dataset.area === selectedArea));
+    }
+
+    for (const item of items) {
+      const types = (item.dataset.types ?? '').split(',');
+      const areas = (item.dataset.areas ?? '').split(',');
+      const typeMatch = selectedType === 'All' || types.includes(selectedType);
+      const areaMatch = selectedArea === 'All' || areas.includes(selectedArea);
+      const match = typeMatch && areaMatch;
+      item.hidden = !match;
+      if (match) visible += 1;
+    }
+
+    if (empty) empty.hidden = visible > 0;
+  }
+
+  for (const button of typeButtons) {
+    button.addEventListener('click', () => {
+      selectedType = button.dataset.type ?? 'All';
+      applyFilters();
+    });
+  }
+
+  for (const button of areaButtons) {
+    button.addEventListener('click', () => {
+      selectedArea = button.dataset.area ?? 'All';
+      applyFilters();
+    });
+  }
+</script>

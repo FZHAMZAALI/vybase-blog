@@ -1,0 +1,30 @@
+---
+title: Official Vybase SDKs and CLI
+description: Official Vybase SDKs and CLI are available as vybase-js, vybase-python, vybase-flutter, and cli on GitHub.
+pubDate: 2026-12-12
+types:
+  - New
+areas:
+  - SDKs
+  - CLI
+whatsNew: Vybase publishes official SDKs and a CLI on GitHub — vybase-js for JavaScript and TypeScript, vybase-python for server-side Python, vybase-flutter for Flutter and Dart, and cli for login, project init, and deploys. Apps talk to https://api.vybase.in with a publishable key in client code and a secret key only on a trusted server.
+whyItMatters: A backend is only usable if the app can sign users in, read data, and upload files without hand-rolling every request. The official SDKs and CLI give web, mobile, and server projects one supported path, and they match the same API the Console and MCP connector use.
+docsUrl: https://docs.vybase.in
+usageLang: bash
+usage: |
+  # JavaScript / TypeScript
+  npm install https://docs.vybase.in/downloads/vybase-js.tgz
+
+  # Flutter / Dart
+  flutter pub add vybase --git-url=https://github.com/vybase/vybase-flutter.git
+
+  # Python (server)
+  pip install git+https://github.com/vybase/vybase-python.git
+
+  # CLI
+  npm install -D https://docs.vybase.in/downloads/vybase-cli.tgz
+  npx vybase login
+  npx vybase init
+---
+
+Source repositories: [vybase-js](https://github.com/vybase/vybase-js), [vybase-python](https://github.com/vybase/vybase-python), [vybase-flutter](https://github.com/vybase/vybase-flutter), and [cli](https://github.com/vybase/cli).
