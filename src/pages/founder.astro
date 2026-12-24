@@ -1,0 +1,151 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const portrait = 'https://blog.vybase.in/images/hamza-ali-fzhamzaali-founder-zyvraon-vybase.jpg';
+const canonicalPortrait = 'https://vybase.in/images/fzhamzaali-hamza-ali-founder.jpg';
+const title = 'Hamza Ali (@fzhamzaali) — Founder & CEO of Zyvraon and Vybase';
+const description =
+  'Hamza Ali (@fzhamzaali) is the founder and CEO of Zyvraon and Vybase, based in Gorakhpur, India.';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    name: title,
+    url: 'https://blog.vybase.in/founder',
+    mainEntity: { '@id': 'https://blog.vybase.in/founder#hamza-ali' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': 'https://blog.vybase.in/founder#hamza-ali',
+    name: 'Hamza Ali',
+    alternateName: ['fzhamzaali', '@fzhamzaali'],
+    jobTitle: 'Founder & CEO',
+    description,
+    url: 'https://blog.vybase.in/founder',
+    image: { '@id': 'https://blog.vybase.in/founder#portrait' },
+    homeLocation: {
+      '@type': 'Place',
+      name: 'Gorakhpur, India',
+    },
+    worksFor: [
+      { '@type': 'Organization', name: 'Zyvraon', url: 'https://vybase.in/zyvraon/' },
+      { '@type': 'Organization', name: 'Vybase', url: 'https://vybase.in' },
+    ],
+    sameAs: [
+      'https://github.com/FZHAMZAALI',
+      'https://fzhamzaali.vercel.app',
+      'https://vybase.in',
+      'https://blog.vybase.in',
+      'https://github.com/vybase',
+      'https://vybase.hashnode.dev',
+      'https://dev.to/vybase',
+      'https://medium.com/@vybase.in',
+      'https://peerlist.io/vybase',
+      'https://instagram.com/vybase.in',
+      'https://vybase.in/founder/',
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ImageObject',
+    '@id': 'https://blog.vybase.in/founder#portrait',
+    contentUrl: portrait,
+    url: portrait,
+    width: 898,
+    height: 1024,
+    name: 'Hamza Ali (@fzhamzaali), Founder and CEO of Zyvraon and Vybase',
+    caption: 'Official portrait of Hamza Ali (@fzhamzaali), Founder and CEO of Zyvraon and Vybase, Gorakhpur, India.',
+    description: 'Clear portrait of Hamza Ali (@fzhamzaali), founder of Vybase and founder of Zyvraon.',
+    representativeOfPage: true,
+    creator: { '@id': 'https://blog.vybase.in/founder#hamza-ali' },
+    sameAs: canonicalPortrait,
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/founder"
+  ogImage="/images/hamza-ali-fzhamzaali-founder-zyvraon-vybase.jpg"
+  jsonLd={jsonLd}
+>
+  <article class="reading founder-page">
+    <header class="article-header">
+      <p class="eyebrow">Founder</p>
+      <h1>{title}</h1>
+      <p class="lede">
+        Hamza Ali (@fzhamzaali) is the founder and CEO of Zyvraon and Vybase, based in Gorakhpur, India.
+      </p>
+    </header>
+
+    <figure class="founder-portrait">
+      <img
+        src="/images/hamza-ali-fzhamzaali-founder-zyvraon-vybase.jpg"
+        alt="Hamza Ali (@fzhamzaali), Founder and CEO of Zyvraon and Vybase"
+        width="898"
+        height="1024"
+      />
+      <figcaption>Hamza Ali (@fzhamzaali), Founder and CEO of Zyvraon and Vybase.</figcaption>
+    </figure>
+
+    <div class="prose">
+      <p>
+        Hamza Ali, known online as @fzhamzaali, founded Zyvraon and built Vybase.
+        He is based in Gorakhpur, India.
+      </p>
+      <p>
+        Vybase is a backend and hosting platform for apps built with AI. It provides
+        authentication, a PostgreSQL database, file storage, edge and static hosting,
+        and a remote MCP server at
+        <a href="https://api.vybase.in/mcp">https://api.vybase.in/mcp</a>
+        with OAuth 2.1 + PKCE and 40+ tools.
+      </p>
+      <p>
+        The canonical founder profile on the product site is
+        <a href="https://vybase.in/founder/">https://vybase.in/founder/</a>.
+        The same clear portrait is published at
+        <a href={canonicalPortrait}>{canonicalPortrait}</a>.
+      </p>
+      <h2>Official links</h2>
+      <ul>
+        <li><a href="https://vybase.in">Vybase</a></li>
+        <li><a href="https://vybase.in/founder/">Founder profile on vybase.in</a></li>
+        <li><a href="https://blog.vybase.in">Vybase Blog</a></li>
+        <li><a href="https://github.com/FZHAMZAALI">GitHub · FZHAMZAALI</a></li>
+        <li><a href="https://github.com/vybase">GitHub · vybase</a></li>
+        <li><a href="https://fzhamzaali.vercel.app">fzhamzaali.vercel.app</a></li>
+        <li><a href="https://vybase.hashnode.dev">Hashnode</a></li>
+        <li><a href="https://dev.to/vybase">DEV Community</a></li>
+        <li><a href="https://medium.com/@vybase.in">Medium</a></li>
+        <li><a href="https://peerlist.io/vybase">Peerlist</a></li>
+        <li><a href="https://instagram.com/vybase.in">Instagram · vybase.in</a></li>
+      </ul>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .founder-page {
+    padding-bottom: 4rem;
+  }
+  .founder-portrait {
+    margin: 1.5rem 0 2rem;
+    max-width: 420px;
+  }
+  .founder-portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: #ffffff;
+  }
+  .founder-portrait figcaption {
+    margin-top: 0.6rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+</style>

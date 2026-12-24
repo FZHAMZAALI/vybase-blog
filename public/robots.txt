@@ -27,3 +27,4 @@ Allow: /
 
 Sitemap: https://blog.vybase.in/sitemap-index.xml
 Sitemap: https://blog.vybase.in/sitemap.xml
+Sitemap: https://blog.vybase.in/image-sitemap.xml

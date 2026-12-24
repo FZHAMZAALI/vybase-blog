@@ -9,6 +9,7 @@ interface Props {
   canonicalPath?: string;
   ogType?: 'website' | 'article';
   publishedTime?: string;
+  ogImage?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
@@ -18,12 +19,13 @@ const {
   canonicalPath = Astro.url.pathname,
   ogType = 'website',
   publishedTime,
+  ogImage: ogImagePath = '/og.png',
   jsonLd,
 } = Astro.props;
 
 const canonical = new URL(canonicalPath, Astro.site);
 const pageTitle = title.includes('Vybase') ? title : `${title} · Vybase Blog`;
-const ogImage = new URL('/og.png', Astro.site);
+const ogImage = new URL(ogImagePath, Astro.site);
 
 const siteJsonLd = [
   {

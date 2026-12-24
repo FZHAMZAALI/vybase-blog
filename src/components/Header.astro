@@ -2,6 +2,7 @@
 const path = Astro.url.pathname;
 const isArticles = path === '/articles' || path.startsWith('/articles/');
 const isChangelog = path === '/changelog' || path.startsWith('/changelog/');
+const isFounder = path === '/founder' || path.startsWith('/founder/');
 ---
 
 <header class="site-header">
@@ -14,6 +15,7 @@ const isChangelog = path === '/changelog' || path.startsWith('/changelog/');
     <nav class="nav" aria-label="Primary">
       <a href="/articles" aria-current={isArticles ? 'page' : undefined}>Articles</a>
       <a href="/changelog" aria-current={isChangelog ? 'page' : undefined}>Changelog</a>
+      <a href="/founder" aria-current={isFounder ? 'page' : undefined}>Founder</a>
       <a href="/articles?category=News">News</a>
       <a href="https://docs.vybase.in/ai-mcp">Docs</a>
       <a class="btn btn-primary" href="https://vybase.in">Start Building</a>
