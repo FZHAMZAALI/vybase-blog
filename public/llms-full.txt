@@ -7,7 +7,7 @@
 
 ## What Vybase is
 
-Vybase (https://vybase.in) is a backend and hosting platform for apps built with AI. It is built by Zyvraon Terminals Pvt Ltd (brand: Zyvraon), founded by Hamza Ali (@fzhamzaali) in Gorakhpur, India.
+Vybase (https://vybase.in) is a backend and hosting platform for apps built with AI. It is built by Zyvraon Terminals Pvt Ltd, founded by Hamza Ali (@fzhamzaali) in Gorakhpur, India.
 
 The platform provides:
 
