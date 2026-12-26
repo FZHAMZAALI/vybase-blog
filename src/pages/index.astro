@@ -3,7 +3,9 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import ChangelogCard from '../components/ChangelogCard.astro';
-import { formatDate, readingTime, slugFromId, sortByDateDesc } from '../lib/content';
+import EditorialCover from '../components/EditorialCover.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { ARTICLE_CATEGORIES, formatDate, readingTime, slugFromId, sortByDateDesc } from '../lib/content';
 
 const articles = sortByDateDesc(
   await getCollection('articles', ({ data }) => !data.draft),
@@ -14,49 +16,106 @@ const changelog = sortByDateDesc(
 
 const featured = articles.find((article) => article.data.featured) ?? articles[0];
 const latestChangelog = changelog.slice(0, 3);
+const blogJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  '@id': 'https://blog.vybase.in/#blog',
+  name: 'Vybase Blog',
+  url: 'https://blog.vybase.in/',
+  description: 'Official Vybase newsroom, engineering blog, and product changelog from Zyvraon Terminals Pvt Ltd.',
+  inLanguage: 'en-IN',
+  publisher: { '@id': 'https://vybase.in/#organization' },
+  blogPost: articles.map((article) => ({
+    '@type': 'BlogPosting',
+    headline: article.data.title,
+    description: article.data.description,
+    datePublished: article.data.pubDate.toISOString(),
+    url: new URL(`/articles/${slugFromId(article.id)}`, Astro.site).href,
+    author: { '@type': 'Person', name: article.data.author },
+  })),
+};
 ---
 
 <BaseLayout
   title="Vybase Blog"
   description="Official Vybase newsroom, engineering blog, and product changelog from Zyvraon Terminals Pvt Ltd."
   canonicalPath="/"
+  jsonLd={blogJsonLd}
 >
-  <section class="hero wrap">
-    <p class="eyebrow">Newsroom</p>
-    <h1>Vybase Blog</h1>
-    <p class="lede">
-      Product launches, engineering notes, and the changelog for Vybase — the AI-native backend
-      platform from Zyvraon Terminals Pvt Ltd.
-    </p>
+  <section class="home-hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="intro-pill"><span class="accent-dot" aria-hidden="true"></span>The Vybase newsroom</p>
+        <h1>Ideas for building.<br /><em>Notes from Vybase.</em></h1>
+      </div>
+      <div class="hero-aside">
+        <p class="lede">
+          Product launches, engineering notes, and the changelog for Vybase — the AI-native backend
+          platform from Zyvraon Terminals Pvt Ltd.
+        </p>
+        <div class="hero-links">
+          <a href="/articles">Explore all articles <span aria-hidden="true">→</span></a>
+          <a href="/rss.xml">Subscribe via RSS</a>
+        </div>
+      </div>
+    </div>
   </section>
 
   {featured && (
-    <section class="wrap">
+    <section class="wrap featured-section" aria-label="Featured article">
       <article class="featured-card">
-        <div class="badge-row">
-          <span class="badge">{featured.data.category}</span>
-          <span class="badge badge-neutral">Featured</span>
+        <div class="featured-content">
+          <div class="badge-row">
+            <span class="featured-label">Featured article</span>
+            <span class="badge">{featured.data.category}</span>
+          </div>
+          <h2>
+            <a href={`/articles/${slugFromId(featured.id)}`}>{featured.data.title}</a>
+          </h2>
+          <p>{featured.data.description}</p>
+          <div class="featured-byline">
+            <span class="avatar" aria-hidden="true">{featured.data.author.split(' ').map(n => n[0]).slice(0, 2).join('')}</span>
+            <div>
+              <strong>{featured.data.author}</strong>
+              <span>{featured.data.author === 'Hamza Ali' ? 'Founder & CEO, Zyvraon Terminals Pvt Ltd' : featured.data.authorRole}</span>
+            </div>
+          </div>
+          <div class="featured-bottom">
+            <div class="meta">
+              <time datetime={featured.data.pubDate.toISOString()}>{formatDate(featured.data.pubDate)}</time>
+              <span aria-hidden="true">·</span>
+              <span>{readingTime(featured.body)}</span>
+            </div>
+            <a class="text-link" href={`/articles/${slugFromId(featured.id)}`}>Read article <span aria-hidden="true">→</span></a>
+          </div>
         </div>
-        <h2>
-          <a href={`/articles/${slugFromId(featured.id)}`}>{featured.data.title}</a>
-        </h2>
-        <p>{featured.data.description}</p>
-        <div class="meta">
-          <span>{featured.data.author}</span>
-          <span>{featured.data.authorRole}</span>
-          <time datetime={featured.data.pubDate.toISOString()}>{formatDate(featured.data.pubDate)}</time>
-          <span>{readingTime(featured.body)}</span>
-        </div>
+        <EditorialCover
+          href={`/articles/${slugFromId(featured.id)}`}
+          category={featured.data.category}
+          cover={featured.data.cover}
+          coverAlt={featured.data.coverAlt}
+          title={featured.data.title}
+          featured
+        />
       </article>
     </section>
   )}
 
   <section class="section wrap">
     <div class="section-head">
-      <h2>Latest Articles & News</h2>
-      <a href="/articles">View all articles</a>
+      <div>
+        <p class="eyebrow">From the team</p>
+        <h2>Latest Articles & News</h2>
+      </div>
+      <a class="text-link" href="/articles">View all articles <span aria-hidden="true">→</span></a>
     </div>
-    <div class="grid">
+    <nav class="topic-links" aria-label="Article categories">
+      <a class="filter-pill" href="/articles">All articles</a>
+      {ARTICLE_CATEGORIES.map((category) => (
+        <a class="filter-pill" href={`/articles?category=${category}`}>{category}</a>
+      ))}
+    </nav>
+    <div class:list={['grid', { 'grid-single': articles.length === 1 }]}>
       {articles.map((article) => (
         <ArticleCard
           id={article.id}
@@ -67,6 +126,8 @@ const latestChangelog = changelog.slice(0, 3);
           authorRole={article.data.authorRole}
           pubDate={article.data.pubDate}
           body={article.body}
+          cover={article.data.cover}
+          coverAlt={article.data.coverAlt}
         />
       ))}
     </div>
@@ -74,8 +135,11 @@ const latestChangelog = changelog.slice(0, 3);
 
   <section class="section wrap">
     <div class="section-head">
-      <h2>Latest in Changelog</h2>
-      <a href="/changelog">Open changelog</a>
+      <div>
+        <p class="eyebrow">Product updates</p>
+        <h2>Latest in Changelog</h2>
+      </div>
+      <a class="text-link" href="/changelog">Open changelog <span aria-hidden="true">→</span></a>
     </div>
     <div class="timeline compact-timeline">
       {latestChangelog.map((entry) => (
@@ -95,5 +159,9 @@ const latestChangelog = changelog.slice(0, 3);
         </div>
       ))}
     </div>
+  </section>
+
+  <section class="wrap home-cta">
+    <CtaBanner />
   </section>
 </BaseLayout>

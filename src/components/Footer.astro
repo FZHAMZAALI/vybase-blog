@@ -1,21 +1,43 @@
+---
+import Logo from './Logo.astro';
+---
 <footer class="site-footer">
-  <div class="wrap footer-inner">
-    <div>
-      <strong>Vybase Blog</strong>
-      <div>Newsroom, engineering notes, and product changelog from Zyvraon Terminals Pvt Ltd.</div>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="wordmark" href="/" aria-label="Vybase Blog home">
+          <Logo class="wordmark-mark" />
+          <span>Vybase</span>
+          <span class="wordmark-blog">Blog</span>
+        </a>
+        <p>Newsroom, engineering notes, and product changelog from Zyvraon Terminals Pvt Ltd.</p>
+        <a class="footer-contact" href="mailto:support@vybase.in">support@vybase.in</a>
+      </div>
+      <nav aria-label="Blog footer">
+        <h2>Blog</h2>
+        <a href="/articles">Articles</a>
+        <a href="/changelog">Changelog</a>
+        <a href="/founder">Founder</a>
+        <a href="/articles?category=News">News</a>
+      </nav>
+      <nav aria-label="Vybase footer">
+        <h2>Vybase</h2>
+        <a href="https://vybase.in">vybase.in</a>
+        <a href="https://vybase.in/docs">Docs</a>
+        <a href="https://console.vybase.in">Console</a>
+        <a href="https://github.com/vybase">GitHub</a>
+      </nav>
+      <nav aria-label="Feeds and company">
+        <h2>More</h2>
+        <a href="/rss.xml">RSS</a>
+        <a href="/changelog/rss.xml">Changelog RSS</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="https://vybase.in/zyvraon/">Zyvraon Terminals Pvt Ltd</a>
+      </nav>
     </div>
-    <div class="footer-links">
-      <a href="/articles">Articles</a>
-      <a href="/changelog">Changelog</a>
-      <a href="/founder">Founder</a>
-      <a href="/rss.xml">RSS</a>
-      <a href="/changelog/rss.xml">Changelog RSS</a>
-      <a href="/llms.txt">llms.txt</a>
-      <a href="https://vybase.in">vybase.in</a>
-      <a href="https://docs.vybase.in">Docs</a>
-      <a href="https://console.vybase.in">Console</a>
-      <a href="https://github.com/vybase">GitHub</a>
+    <div class="footer-bottom">
+      <span>© 2026 Zyvraon Terminals Pvt Ltd</span>
+      <span>Built by Hamza Ali in Gorakhpur, India</span>
     </div>
-    <div>© {new Date().getFullYear()} Zyvraon Terminals Pvt Ltd · Built by Hamza Ali in Gorakhpur, India</div>
   </div>
 </footer>

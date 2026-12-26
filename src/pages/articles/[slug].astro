@@ -1,7 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { formatDate, isoDate, readingTime, slugFromId } from '../../lib/content';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { formatDate, isoDate, readingTime, slugFromId, sortByDateDesc } from '../../lib/content';
 
 export async function getStaticPaths() {
   const articles = await getCollection('articles', ({ data }) => !data.draft);
@@ -12,31 +13,62 @@ export async function getStaticPaths() {
 }
 
 const { article } = Astro.props;
-const { Content } = await render(article);
+const { Content, headings } = await render(article);
 const slug = slugFromId(article.id);
 const canonicalPath = `/articles/${slug}`;
 const canonical = new URL(canonicalPath, Astro.site).href;
+const isFounder = article.data.author === 'Hamza Ali';
+const authorRole = isFounder ? 'Founder & CEO, Zyvraon Terminals Pvt Ltd' : article.data.authorRole;
+const portrait = '/images/hamza-ali-fzhamzaali-founder-zyvraon-vybase.jpg';
+const toc = headings.filter((heading) => heading.depth === 2);
+const image = new URL(article.data.cover ?? '/og.png', Astro.site).href;
+const related = sortByDateDesc(
+  await getCollection('articles', ({ data, id }) => !data.draft && id !== article.id),
+).slice(0, 2);
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BlogPosting',
-  headline: article.data.title,
-  description: article.data.description,
-  datePublished: isoDate(article.data.pubDate),
-  dateModified: isoDate(article.data.updatedDate ?? article.data.pubDate),
-  author: {
-    '@type': 'Person',
-    name: article.data.author,
-    jobTitle: article.data.authorRole,
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: article.data.title,
+    description: article.data.description,
+    datePublished: isoDate(article.data.pubDate),
+    dateModified: isoDate(article.data.updatedDate ?? article.data.pubDate),
+    image: [image],
+    articleSection: article.data.category,
+    inLanguage: 'en-IN',
+    author: {
+      '@type': 'Person',
+      name: article.data.author,
+      jobTitle: isFounder ? 'Founder & CEO' : article.data.authorRole,
+      ...(isFounder ? {
+        url: 'https://blog.vybase.in/founder',
+        worksFor: { '@type': 'Organization', name: 'Zyvraon Terminals Pvt Ltd', url: 'https://vybase.in' },
+      } : {}),
+    },
+    publisher: {
+      '@type': 'Organization',
+      '@id': 'https://vybase.in/#organization',
+      name: 'Zyvraon Terminals Pvt Ltd',
+      url: 'https://vybase.in',
+      logo: { '@type': 'ImageObject', url: 'https://blog.vybase.in/favicon.svg' },
+    },
+    isPartOf: { '@type': 'Blog', '@id': 'https://blog.vybase.in/#blog', name: 'Vybase Blog', url: 'https://blog.vybase.in/' },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+    url: canonical,
   },
-  publisher: {
-    '@type': 'Organization',
-    name: 'Vybase',
-    url: 'https://vybase.in',
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Blog', item: 'https://blog.vybase.in/' },
+      { '@type': 'ListItem', position: 2, name: 'Articles', item: 'https://blog.vybase.in/articles' },
+      { '@type': 'ListItem', position: 3, name: article.data.title, item: canonical },
+    ],
   },
-  mainEntityOfPage: canonical,
-  url: canonical,
-};
+];
+const xShare = `https://twitter.com/intent/tweet?url=${encodeURIComponent(canonical)}&text=${encodeURIComponent(article.data.title)}`;
+const linkedInShare = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(canonical)}`;
 ---
 
 <BaseLayout
@@ -45,45 +77,103 @@ const jsonLd = {
   canonicalPath={canonicalPath}
   ogType="article"
   publishedTime={isoDate(article.data.pubDate)}
+  ogImage={article.data.cover ?? '/og.png'}
   jsonLd={jsonLd}
 >
   <article class="reading">
+    <a class="back-link" href="/articles"><span aria-hidden="true">←</span> Back to all articles</a>
     <header class="article-header">
       <div class="badge-row">
         <a class="badge" href={`/articles?category=${article.data.category}`}>{article.data.category}</a>
       </div>
       <h1>{article.data.title}</h1>
       <p class="lede">{article.data.description}</p>
-      <div class="meta">
-        <span>{article.data.author}</span>
-        <span>{article.data.authorRole}</span>
-        <time datetime={isoDate(article.data.pubDate)}>{formatDate(article.data.pubDate)}</time>
-        <span>{readingTime(article.body)}</span>
+      <div class="article-byline">
+        {isFounder ? (
+          <img class="avatar" src={portrait} alt="" width="48" height="48" />
+        ) : (
+          <span class="avatar" aria-hidden="true">{article.data.author.split(' ').map(n => n[0]).slice(0, 2).join('')}</span>
+        )}
+        <div class="byline-copy">
+          <p><strong>{isFounder ? <a href="/founder">{article.data.author}</a> : article.data.author}</strong><span> · {authorRole}</span></p>
+          <div class="meta">
+            <time datetime={isoDate(article.data.pubDate)}>{formatDate(article.data.pubDate)}</time>
+            <span aria-hidden="true">·</span>
+            <span>{readingTime(article.body)}</span>
+            {article.data.updatedDate && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span>Updated <time datetime={isoDate(article.data.updatedDate)}>{formatDate(article.data.updatedDate)}</time></span>
+              </>
+            )}
+          </div>
+        </div>
       </div>
-      {article.data.cover && (
+      {article.data.cover && article.data.cover !== portrait && (
         <figure class="cover">
           <img src={article.data.cover} alt={article.data.coverAlt ?? article.data.title} />
         </figure>
       )}
     </header>
 
+    {toc.length > 1 && (
+      <nav class="toc" aria-label="In this article">
+        <p>In this article</p>
+        <ol>
+          {toc.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}
+        </ol>
+      </nav>
+    )}
+
     <div class="prose">
       <Content />
     </div>
 
-    <aside class="author-card">
-      <strong><a href="/founder">Hamza Ali</a></strong>
-      <span>Founder & CEO at Zyvraon Terminals Pvt Ltd</span>
-      <span>Gorakhpur, India · @fzhamzaali</span>
-    </aside>
+    <div class="article-actions">
+      <a class="back-link" href="/articles"><span aria-hidden="true">←</span> Back to all articles</a>
+      <div class="share-links">
+        <span>Share</span>
+        <a href={xShare} target="_blank" rel="noopener noreferrer">X</a>
+        <a href={linkedInShare} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <button type="button" class="copy-link" data-url={canonical}>Copy link</button>
+      </div>
+      <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
+    </div>
 
-    <aside class="cta-card">
-      <h2>Start building on Vybase</h2>
-      <p>Create a project, connect Auth, Postgres, and Storage, or point your AI editor at the Remote MCP server.</p>
-      <div class="cta-actions">
-        <a class="btn btn-primary" href="https://vybase.in">Start Building</a>
-        <a class="btn btn-secondary" href="https://docs.vybase.in/ai-mcp">Read the MCP docs</a>
+    <aside class="author-card">
+      {isFounder && <img class="avatar avatar-large" src={portrait} alt="Hamza Ali" width="64" height="64" loading="lazy" />}
+      <div>
+        <p class="eyebrow">Written by</p>
+        <strong>{isFounder ? <a href="/founder">Hamza Ali</a> : article.data.author}</strong>
+        <p>{authorRole}</p>
+        {isFounder && <p class="author-location">Gorakhpur, India · @fzhamzaali</p>}
       </div>
     </aside>
+
+    {related.length > 0 && (
+      <nav class="related" aria-label="More articles">
+        <h2>Continue reading</h2>
+        <ul>{related.map((entry) => <li><a href={`/articles/${slugFromId(entry.id)}`}>{entry.data.title} →</a></li>)}</ul>
+      </nav>
+    )}
+
+    <CtaBanner />
   </article>
 </BaseLayout>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.copy-link')) {
+    button.addEventListener('click', async () => {
+      const url = button.dataset.url ?? window.location.href;
+      const status = document.getElementById('copy-status');
+      try {
+        await navigator.clipboard.writeText(url);
+        button.textContent = 'Copied';
+        if (status) status.textContent = 'Article link copied.';
+      } catch {
+        window.prompt('Copy this article link', url);
+      }
+      window.setTimeout(() => { button.textContent = 'Copy link'; }, 2000);
+    });
+  }
+</script>

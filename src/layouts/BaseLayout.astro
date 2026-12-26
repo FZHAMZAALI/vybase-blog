@@ -1,7 +1,9 @@
 ---
 import '../styles/global.css';
+import { getCollection } from 'astro:content';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { slugFromId, sortByDateDesc } from '../lib/content';
 
 interface Props {
   title: string;
@@ -27,54 +29,75 @@ const canonical = new URL(canonicalPath, Astro.site);
 const pageTitle = title.includes('Vybase') ? title : `${title} · Vybase Blog`;
 const ogImage = new URL(ogImagePath, Astro.site);
 
-const siteJsonLd = [
+const organization = {
+  '@type': 'Organization',
+  '@id': 'https://vybase.in/#organization',
+  name: 'Zyvraon Terminals Pvt Ltd',
+  legalName: 'Zyvraon Terminals Pvt Ltd',
+  url: 'https://vybase.in',
+  logo: {
+    '@type': 'ImageObject',
+    url: 'https://blog.vybase.in/favicon.svg',
+  },
+  email: 'support@vybase.in',
+  brand: { '@type': 'Brand', name: 'Vybase' },
+  founder: {
+    '@type': 'Person',
+    name: 'Hamza Ali',
+    jobTitle: 'Founder & CEO',
+    url: 'https://blog.vybase.in/founder',
+  },
+  sameAs: [
+    'https://vybase.in',
+    'https://blog.vybase.in',
+    'https://docs.vybase.in',
+    'https://github.com/vybase',
+    'https://vybase.hashnode.dev',
+    'https://dev.to/vybase',
+    'https://medium.com/@vybase.in',
+    'https://peerlist.io/vybase',
+    'https://www.instagram.com/vybase.in',
+    'https://www.instagram.com/zyvraon',
+    'https://www.instagram.com/fzhamzaali',
+  ],
+};
+
+const extraJsonLd = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const siteJsonLd: Record<string, unknown>[] = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: 'Vybase Blog',
     url: 'https://blog.vybase.in',
-    description:
-      'Official Vybase newsroom, engineering blog, and product changelog.',
-    publisher: {
-      '@type': 'Organization',
-      name: 'Vybase',
-      url: 'https://vybase.in',
-    },
+    description: 'Official Vybase newsroom, engineering blog, and product changelog.',
+    publisher: { '@id': 'https://vybase.in/#organization' },
   },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: 'Vybase',
-    url: 'https://vybase.in',
-    logo: 'https://blog.vybase.in/favicon.svg',
-    parentOrganization: {
-      '@type': 'Organization',
-      name: 'Zyvraon Terminals Pvt Ltd',
-      legalName: 'Zyvraon Terminals Private Limited',
-      alternateName: ['Zyvraon', 'ZYVRAON'],
-    },
-    founder: {
-      '@type': 'Person',
-      name: 'Hamza Ali',
-      jobTitle: 'Founder & CEO',
-    },
-    sameAs: [
-      'https://vybase.in',
-      'https://blog.vybase.in',
-      'https://docs.vybase.in',
-      'https://github.com/vybase',
-      'https://vybase.hashnode.dev',
-      'https://dev.to/vybase',
-      'https://medium.com/@vybase.in',
-      'https://peerlist.io/vybase',
-      'https://www.instagram.com/vybase.in',
-      'https://www.instagram.com/zyvraon',
-      'https://www.instagram.com/fzhamzaali',
-    ],
-  },
+  { '@context': 'https://schema.org', ...organization },
 ];
 
-const extraJsonLd = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+if (!extraJsonLd.some((entry) => entry['@type'] === 'Blog')) {
+  const blog: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    '@id': 'https://blog.vybase.in/#blog',
+    name: 'Vybase Blog',
+    url: 'https://blog.vybase.in/',
+    inLanguage: 'en-IN',
+    publisher: { '@id': 'https://vybase.in/#organization' },
+  };
+  if (Astro.url.pathname.replace(/\/$/, '') === '/articles') {
+    const articles = sortByDateDesc(await getCollection('articles', ({ data }) => !data.draft));
+    blog.blogPost = articles.map((article) => ({
+      '@type': 'BlogPosting',
+      headline: article.data.title,
+      url: new URL(`/articles/${slugFromId(article.id)}`, Astro.site).href,
+      datePublished: article.data.pubDate.toISOString(),
+    }));
+  }
+  siteJsonLd.push(blog);
+}
+
+const serialize = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
 ---
 
 <!doctype html>
@@ -83,6 +106,7 @@ const extraJsonLd = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light only" />
+    <meta name="theme-color" content="#fcfcfa" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical.href} />
@@ -94,13 +118,9 @@ const extraJsonLd = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       title="Vybase Changelog"
       href={new URL('/changelog/rss.xml', Astro.site)}
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Source+Sans+3:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:site_name" content="Vybase Blog" />
+    <meta property="og:locale" content="en_IN" />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
@@ -111,9 +131,9 @@ const extraJsonLd = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage.href} />
-    <script type="application/ld+json" set:html={JSON.stringify(siteJsonLd)} />
+    <script type="application/ld+json" set:html={serialize(siteJsonLd)} />
     {extraJsonLd.map((entry) => (
-      <script type="application/ld+json" set:html={JSON.stringify(entry)} />
+      <script type="application/ld+json" set:html={serialize(entry)} />
     ))}
   </head>
   <body>

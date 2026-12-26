@@ -30,7 +30,7 @@ const articles = sortByDateDesc(
       ))}
     </div>
 
-    <div class="grid" id="article-grid">
+    <div class:list={['grid', { 'grid-single': articles.length === 1 }]} id="article-grid">
       {articles.map((article) => (
         <ArticleCard
           id={article.id}
@@ -41,6 +41,8 @@ const articles = sortByDateDesc(
           authorRole={article.data.authorRole}
           pubDate={article.data.pubDate}
           body={article.body}
+          cover={article.data.cover}
+          coverAlt={article.data.coverAlt}
         />
       ))}
     </div>

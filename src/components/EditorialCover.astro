@@ -1,0 +1,29 @@
+---
+import Logo from './Logo.astro';
+interface Props {
+  href: string;
+  category: string;
+  cover?: string;
+  coverAlt?: string;
+  title: string;
+  featured?: boolean;
+}
+const { href, category, cover, coverAlt, title, featured = false } = Astro.props;
+const isPortrait = cover === '/images/hamza-ali-fzhamzaali-founder-zyvraon-vybase.jpg';
+const photo = cover && !isPortrait ? cover : undefined;
+---
+<a class:list={['editorial-cover', { 'editorial-cover-featured': featured, 'has-photo': !!photo }]} href={href} tabindex="-1" aria-hidden="true">
+  {photo ? (
+    <img src={photo} alt={coverAlt ?? title} loading={featured ? 'eager' : 'lazy'} />
+  ) : (
+    <span class="cover-art">
+      <span class="cover-top"><span>VYBASE</span><span>{category}</span></span>
+      <span class="cover-center">
+        <span class="cover-frame"><Logo class="cover-logo" /></span>
+      </span>
+      <span class="cover-bottom">
+        <span>Database</span><i></i><span>Auth</span><i></i><span>Storage</span><i></i><span>MCP</span>
+      </span>
+    </span>
+  )}
+</a>

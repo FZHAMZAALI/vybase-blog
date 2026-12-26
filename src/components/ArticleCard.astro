@@ -1,5 +1,6 @@
 ---
 import { formatDate, readingTime, slugFromId } from '../lib/content';
+import EditorialCover from './EditorialCover.astro';
 
 interface Props {
   id: string;
@@ -10,22 +11,30 @@ interface Props {
   authorRole: string;
   pubDate: Date;
   body?: string;
+  cover?: string;
+  coverAlt?: string;
 }
 
-const { id, title, description, category, author, authorRole, pubDate, body } = Astro.props;
+const { id, title, description, category, author, authorRole, pubDate, body, cover, coverAlt } = Astro.props;
 const href = `/articles/${slugFromId(id)}`;
+const role = author === 'Hamza Ali' ? 'Founder & CEO, Zyvraon Terminals Pvt Ltd' : authorRole;
 ---
 
 <article class="article-card" data-category={category}>
-  <div class="badge-row">
-    <span class="badge">{category}</span>
-  </div>
-  <h3><a href={href}>{title}</a></h3>
-  <p>{description}</p>
-  <div class="meta">
-    <span>{author}</span>
-    <span>{authorRole}</span>
-    <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
-    <span>{readingTime(body)}</span>
+  <EditorialCover href={href} category={category} cover={cover} coverAlt={coverAlt} title={title} />
+  <div class="article-card-body">
+    <div class="badge-row">
+      <span class="badge">{category}</span>
+      <span class="card-reading">{readingTime(body)}</span>
+    </div>
+    <h3><a href={href}>{title}</a></h3>
+    <p>{description}</p>
+    <div class="card-footer">
+      <div class="card-author">
+        <strong>{author}</strong>
+        <span>{role}</span>
+      </div>
+      <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+    </div>
   </div>
 </article>

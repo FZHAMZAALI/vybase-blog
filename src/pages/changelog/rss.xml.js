@@ -18,7 +18,7 @@ export async function GET(context) {
       link: `/changelog#${slugFromId(entry.id)}`,
       categories: [...entry.data.types, ...entry.data.areas],
     })),
-    customData: '<language>en-in</language>',
+    customData: '<language>en-in</language><copyright>© 2026 Zyvraon Terminals Pvt Ltd</copyright>',
     trailingSlash: false,
   });
 }
