@@ -17,4 +17,60 @@
       <image:caption>Hamza Ali (@fzhamzaali), Founder and CEO of Zyvraon Terminals Pvt Ltd and Vybase, author of Introducing Vybase.</image:caption>
     </image:image>
   </url>
+  <url>
+    <loc>https://blog.vybase.in/articles/vybase-vs-firebase-supabase-neon/</loc>
+    <image:image>
+      <image:loc>https://blog.vybase.in/images/articles/vybase-vs-firebase-supabase-neon-cover.png</image:loc>
+      <image:title>Vybase vs Firebase, Supabase, Neon, and Appwrite in 2026</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://blog.vybase.in/articles/vybase-visual-form-builder/</loc>
+    <image:image>
+      <image:loc>https://blog.vybase.in/images/articles/vybase-visual-form-builder-cover.png</image:loc>
+      <image:title>Introducing Vybase Visual Form Builder</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://blog.vybase.in/articles/vybase-postgres-database-and-branches/</loc>
+    <image:image>
+      <image:loc>https://blog.vybase.in/images/articles/vybase-postgres-database-and-branches-cover.png</image:loc>
+      <image:title>Vybase Postgres: SQL, Realtime Data, Offline Sync, and Branches</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://blog.vybase.in/articles/vybase-authentication-and-security/</loc>
+    <image:image>
+      <image:loc>https://blog.vybase.in/images/articles/vybase-authentication-and-security-cover.png</image:loc>
+      <image:title>Vybase Authentication: Zero-Setup Google Sign-In, WhatsApp OTP, SMS OTP, and Passkeys</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://blog.vybase.in/articles/vybase-hosting-storage-and-edge-functions/</loc>
+    <image:image>
+      <image:loc>https://blog.vybase.in/images/articles/vybase-hosting-storage-and-edge-functions-cover.png</image:loc>
+      <image:title>Vybase Hosting, R2 Storage, Serverless Functions, and Background Queues</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://blog.vybase.in/articles/vybase-remote-mcp-and-ai-for-apps/</loc>
+    <image:image>
+      <image:loc>https://blog.vybase.in/images/articles/vybase-remote-mcp-and-ai-for-apps-cover.png</image:loc>
+      <image:title>Vybase Remote MCP and AI for Apps: Connect Cursor, Claude, and ChatGPT</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://blog.vybase.in/articles/vybase-mail-push-remote-config-and-calls/</loc>
+    <image:image>
+      <image:loc>https://blog.vybase.in/images/articles/vybase-mail-push-remote-config-and-calls-cover.png</image:loc>
+      <image:title>Vybase Email, Push Notifications, Remote Config, Calls, and Analytics</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://blog.vybase.in/articles/vybase-web-to-apk-android-app-builder/</loc>
+    <image:image>
+      <image:loc>https://blog.vybase.in/images/articles/vybase-web-to-apk-android-app-builder-cover.png</image:loc>
+      <image:title>Turn a Web App into a Signed Android APK with Vybase</image:title>
+    </image:image>
+  </url>
 </urlset>

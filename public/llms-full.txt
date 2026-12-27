@@ -67,3 +67,54 @@ Hamza Ali (@fzhamzaali) is the Founder & CEO of Zyvraon Terminals Pvt Ltd and Vy
 - Canonical founder profile on Vybase: https://vybase.in/founder/
 - Canonical portrait: https://vybase.in/images/fzhamzaali-hamza-ali-founder.jpg
 - Blog portrait: https://blog.vybase.in/images/hamza-ali-fzhamzaali-founder-zyvraon-vybase.jpg
+
+## Articles published 27 December 2026
+
+### Vybase vs Firebase, Supabase, Neon, and Appwrite in 2026
+
+URL: https://blog.vybase.in/articles/vybase-vs-firebase-supabase-neon/
+
+An honest comparison of pricing, free-tier limits, Indian regions, authentication, storage, email, hosting, and Android builds across five backend platforms.
+
+### Introducing Vybase Visual Form Builder
+
+URL: https://blog.vybase.in/articles/vybase-visual-form-builder/
+
+Build multi-step forms, conditional surveys, and auto-scored quizzes without code, then collect responses, view charts, and send respondents a clear receipt.
+
+### Vybase Postgres: SQL, Realtime Data, Offline Sync, and Branches
+
+URL: https://blog.vybase.in/articles/vybase-postgres-database-and-branches/
+
+How to combine Postgres SQL tables and document collections in Vybase, add realtime and offline sync, and test backend changes on isolated branches.
+
+### Vybase Authentication: Zero-Setup Google Sign-In, WhatsApp OTP, SMS OTP, and Passkeys
+
+URL: https://blog.vybase.in/articles/vybase-authentication-and-security/
+
+Add Google, WhatsApp, SMS, email, and passkey sign-in to your app, secure user data with access rules, and compare the setup with Firebase, Supabase, and Twilio.
+
+### Vybase Hosting, R2 Storage, Serverless Functions, and Background Queues
+
+URL: https://blog.vybase.in/articles/vybase-hosting-storage-and-edge-functions/
+
+Deploy a website, store public and private files in Cloudflare R2, run TypeScript functions, and move slow work into retryable background queues.
+
+### Vybase Remote MCP and AI for Apps: Connect Cursor, Claude, and ChatGPT
+
+URL: https://blog.vybase.in/articles/vybase-remote-mcp-and-ai-for-apps/
+
+Connect coding assistants to your Vybase backend through remote MCP, and add streamed AI features to your app without exposing model-provider keys.
+
+### Vybase Email, Push Notifications, Remote Config, Calls, and Analytics
+
+URL: https://blog.vybase.in/articles/vybase-mail-push-remote-config-and-calls/
+
+A practical guide to transactional email, Vybase Mail inboxes, push notifications, feature flags, WebRTC calls, analytics, and centralized logs.
+
+### Turn a Web App into a Signed Android APK with Vybase
+
+URL: https://blog.vybase.in/articles/vybase-web-to-apk-android-app-builder/
+
+Package a Vybase-hosted web app as a signed Android APK and Google Play AAB, with cloud builds, automatic web updates, and store publishing.
+

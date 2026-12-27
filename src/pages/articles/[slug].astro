@@ -15,7 +15,7 @@ export async function getStaticPaths() {
 const { article } = Astro.props;
 const { Content, headings } = await render(article);
 const slug = slugFromId(article.id);
-const canonicalPath = `/articles/${slug}`;
+const canonicalPath = `/articles/${slug}/`;
 const canonical = new URL(canonicalPath, Astro.site).href;
 const isFounder = article.data.author === 'Hamza Ali';
 const authorRole = isFounder ? 'Founder & CEO, Zyvraon Terminals Pvt Ltd' : article.data.authorRole;
