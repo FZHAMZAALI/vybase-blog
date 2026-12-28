@@ -19,7 +19,7 @@ The platform provides:
 
 ## Plans
 
-- Free: ₹0/mo — 10 projects, never paused for inactivity, 2 GB files, 1 GB database, no credit card
+- Free: ₹0/mo — 10 projects, never paused for inactivity, 5 GB files, 1 GB database, no credit card
 - Launch: ₹299/mo
 - Pro: ₹499/mo
 - Studio: ₹1,999/mo
@@ -117,4 +117,30 @@ A practical guide to transactional email, Vybase Mail inboxes, push notification
 URL: https://blog.vybase.in/articles/vybase-web-to-apk-android-app-builder/
 
 Package a Vybase-hosted web app as a signed Android APK and Google Play AAB, with cloud builds, automatic web updates, and store publishing.
+
+## Articles published 28 December 2026
+
+### Vybase Pay: UPI, Cards, and Shop Checkout for Indian Apps, Websites, and Counters
+
+URL: https://blog.vybase.in/articles/vybase-pay-upi-card-payments/
+
+Take test payments today with Vybase Pay: UPI and cards, payment links, GST invoices, refunds, Android and Flutter checkout, printed QR standees, and a voice counter. Real money opens with the payment partner.
+
+### Vybase Drive, Mail, Workspace, and Connect: One Suite, Four Product Addresses
+
+URL: https://blog.vybase.in/articles/vybase-drive-mail-workspace-connect/
+
+Vybase Drive, Mail, Workspace, and Connect now run on their own addresses. Older console links redirect, and one Zyvraon Terminals Pvt Ltd account opens the suite.
+
+### Vybase Account and Sign-In: One Page for Password, Passkeys, Devices, and Profile
+
+URL: https://blog.vybase.in/articles/vybase-account-and-sign-in/
+
+The Vybase Account page at id.vybase.in covers sign-in, password visibility, email carry-over to sign-up, profile pictures of any size, media that fits the screen, and admin account deletion.
+
+### Vybase Storage Regions: Global Zero-Egress Files and an India Region in Mumbai
+
+URL: https://blog.vybase.in/articles/vybase-storage-global-and-india/
+
+Choose Global or India for a Vybase project's app files. Global copies public files near readers with no download fee. India keeps those files in Mumbai. Sites, mail, and backups stay on their own stores.
 

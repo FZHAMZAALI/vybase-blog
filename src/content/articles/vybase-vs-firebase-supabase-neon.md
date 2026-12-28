@@ -5,7 +5,7 @@ pubDate: 2026-12-27T00:30:00Z
 category: Guides
 author: Hamza Ali
 authorRole: "Founder & CEO, Zyvraon Terminals Pvt Ltd"
-featured: true
+featured: false
 cover: /images/articles/vybase-vs-firebase-supabase-neon-cover.png
 coverAlt: "Choosing a backend in 2026 — Vybase"
 ---

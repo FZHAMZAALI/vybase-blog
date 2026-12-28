@@ -132,7 +132,9 @@ For backups or existing tooling, create S3 access keys under Console → Storage
 
 | Storage limit | Free | Launch | Pro | Studio |
 | --- | ---: | ---: | ---: | ---: |
-| File storage per account | 2 GB | 10 GB | 25 GB | 100 GB |
+| File storage per account | 5 GB | 10 GB | 25 GB | 100 GB |
+
+Choose **Global** or **India** for a project's app files in Storage. Global keeps public files close to readers and has no download fee. India keeps those files in Mumbai. The dedicated guide is [Vybase dual-region file storage](https://blog.vybase.in/articles/vybase-storage-global-and-india/).
 
 ## Write server functions
 

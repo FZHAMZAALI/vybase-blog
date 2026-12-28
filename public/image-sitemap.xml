@@ -73,4 +73,32 @@
       <image:title>Turn a Web App into a Signed Android APK with Vybase</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://blog.vybase.in/articles/vybase-pay-upi-card-payments/</loc>
+    <image:image>
+      <image:loc>https://blog.vybase.in/images/articles/vybase-pay-upi-card-payments-cover.png</image:loc>
+      <image:title>Vybase Pay: UPI, Cards, and Shop Checkout for Indian Apps, Websites, and Counters</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://blog.vybase.in/articles/vybase-drive-mail-workspace-connect/</loc>
+    <image:image>
+      <image:loc>https://blog.vybase.in/images/articles/vybase-drive-mail-workspace-connect-cover.png</image:loc>
+      <image:title>Vybase Drive, Mail, Workspace, and Connect: One Suite, Four Product Addresses</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://blog.vybase.in/articles/vybase-account-and-sign-in/</loc>
+    <image:image>
+      <image:loc>https://blog.vybase.in/images/articles/vybase-account-and-sign-in-cover.png</image:loc>
+      <image:title>Vybase Account and Sign-In: One Page for Password, Passkeys, Devices, and Profile</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://blog.vybase.in/articles/vybase-storage-global-and-india/</loc>
+    <image:image>
+      <image:loc>https://blog.vybase.in/images/articles/vybase-storage-global-and-india-cover.png</image:loc>
+      <image:title>Vybase Storage Regions: Global Zero-Egress Files and an India Region in Mumbai</image:title>
+    </image:image>
+  </url>
 </urlset>

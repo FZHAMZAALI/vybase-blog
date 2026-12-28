@@ -8,7 +8,7 @@ Parent company: Zyvraon Terminals Private Limited. Founder: Hamza Ali (@fzhamzaa
 
 ## Pricing
 
-- Free: ₹0/mo — 10 projects, never paused for inactivity, 2 GB files, 1 GB database, no credit card
+- Free: ₹0/mo — 10 projects, never paused for inactivity, 5 GB files, 1 GB database, no credit card
 - Launch: ₹299/mo
 - Pro: ₹499/mo
 - Studio: ₹1,999/mo
@@ -26,6 +26,10 @@ Parent company: Zyvraon Terminals Private Limited. Founder: Hamza Ali (@fzhamzaa
 - Vybase Remote MCP and AI for Apps: Connect Cursor, Claude, and ChatGPT: https://blog.vybase.in/articles/vybase-remote-mcp-and-ai-for-apps/
 - Vybase Email, Push Notifications, Remote Config, Calls, and Analytics: https://blog.vybase.in/articles/vybase-mail-push-remote-config-and-calls/
 - Turn a Web App into a Signed Android APK with Vybase: https://blog.vybase.in/articles/vybase-web-to-apk-android-app-builder/
+- Vybase Pay: UPI, Cards, and Shop Checkout for Indian Apps, Websites, and Counters: https://blog.vybase.in/articles/vybase-pay-upi-card-payments/
+- Vybase Drive, Mail, Workspace, and Connect: One Suite, Four Product Addresses: https://blog.vybase.in/articles/vybase-drive-mail-workspace-connect/
+- Vybase Account and Sign-In: One Page for Password, Passkeys, Devices, and Profile: https://blog.vybase.in/articles/vybase-account-and-sign-in/
+- Vybase Storage Regions: Global Zero-Egress Files and an India Region in Mumbai: https://blog.vybase.in/articles/vybase-storage-global-and-india/
 - Changelog: https://blog.vybase.in/changelog
 - Articles RSS: https://blog.vybase.in/rss.xml
 - Changelog RSS: https://blog.vybase.in/changelog/rss.xml
@@ -46,6 +50,12 @@ Changelog product areas: Database, Auth, Storage, MCP, CLI, SDKs, Console.
 - API: https://api.vybase.in
 - Remote MCP: https://api.vybase.in/mcp
 - Console: https://console.vybase.in
+- Account: https://id.vybase.in
+- Pay: https://pay.vybase.in
+- Drive: https://drive.vybase.in
+- Mail: https://mail.vybase.in
+- Workspace: https://workspace.vybase.in
+- Connect: https://connect.vybase.in
 - GitHub: https://github.com/vybase
 - Hashnode: https://vybase.hashnode.dev
 - DEV Community: https://dev.to/vybase
