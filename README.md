@@ -2,7 +2,7 @@
 
 Official Vybase newsroom, engineering blog, and product changelog for [blog.vybase.in](https://blog.vybase.in).
 
-Vybase is the AI-native backend platform from Zyvraon Terminals Pvt Ltd: Postgres, Auth, Storage, and a Remote MCP server at [https://api.vybase.in/mcp](https://api.vybase.in/mcp).
+Vybase is the AI-native backend platform from Zyvraon: Postgres, Auth, Storage, and a Remote MCP server at [https://api.vybase.in/mcp](https://api.vybase.in/mcp).
 
 ## Local development
 
@@ -30,7 +30,7 @@ description: One or two sentences for cards, SEO, and RSS.
 pubDate: 2026-12-24
 category: Engineering
 author: Hamza Ali
-authorRole: Founder & CEO at Zyvraon Terminals Pvt Ltd
+authorRole: Founder & CEO at Zyvraon
 featured: false
 ---
 

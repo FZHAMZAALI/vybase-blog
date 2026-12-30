@@ -22,7 +22,7 @@ const blogJsonLd = {
   '@id': 'https://blog.vybase.in/#blog',
   name: 'Vybase Blog',
   url: 'https://blog.vybase.in/',
-  description: 'Official Vybase newsroom, engineering blog, and product changelog from Zyvraon Terminals Pvt Ltd.',
+  description: 'Official Vybase newsroom, engineering blog, and product changelog from Zyvraon.',
   inLanguage: 'en-IN',
   publisher: { '@id': 'https://vybase.in/#organization' },
   blogPost: articles.map((article) => ({
@@ -38,7 +38,7 @@ const blogJsonLd = {
 
 <BaseLayout
   title="Vybase Blog"
-  description="Official Vybase newsroom, engineering blog, and product changelog from Zyvraon Terminals Pvt Ltd."
+  description="Official Vybase newsroom, engineering blog, and product changelog from Zyvraon."
   canonicalPath="/"
   jsonLd={blogJsonLd}
 >
@@ -51,7 +51,7 @@ const blogJsonLd = {
       <div class="hero-aside">
         <p class="lede">
           Product launches, engineering notes, and the changelog for Vybase — the AI-native backend
-          platform from Zyvraon Terminals Pvt Ltd.
+          platform from Zyvraon.
         </p>
         <div class="hero-links">
           <a href="/articles">Explore all articles <span aria-hidden="true">→</span></a>
@@ -77,7 +77,7 @@ const blogJsonLd = {
             <span class="avatar" aria-hidden="true">{featured.data.author.split(' ').map(n => n[0]).slice(0, 2).join('')}</span>
             <div>
               <strong>{featured.data.author}</strong>
-              <span>{featured.data.author === 'Hamza Ali' ? 'Founder & CEO, Zyvraon Terminals Pvt Ltd' : featured.data.authorRole}</span>
+              <span>{featured.data.author === 'Hamza Ali' ? 'Founder & CEO, Zyvraon' : featured.data.authorRole}</span>
             </div>
           </div>
           <div class="featured-bottom">

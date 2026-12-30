@@ -4,13 +4,13 @@ description: "An honest comparison of pricing, free-tier limits, Indian regions,
 pubDate: 2026-12-27T00:30:00Z
 category: Guides
 author: Hamza Ali
-authorRole: "Founder & CEO, Zyvraon Terminals Pvt Ltd"
+authorRole: "Founder & CEO, Zyvraon"
 featured: true
 cover: /images/articles/vybase-vs-firebase-supabase-neon-cover.png
 coverAlt: "Choosing a backend in 2026 — Vybase"
 ---
 
-*Disclosure: I founded Vybase, which is built by Zyvraon Terminals Pvt Ltd. This comparison uses each provider's public pricing and documentation as checked on 27 December 2026. Prices change, so follow the linked sources before committing a production budget.*
+*Disclosure: I founded Vybase, which is built by Zyvraon. This comparison uses each provider's public pricing and documentation as checked on 27 December 2026. Prices change, so follow the linked sources before committing a production budget.*
 
 Picking a backend usually starts with the database and ends with a list of extra vendors: somewhere to host the frontend, an email service, a form handler, an SMS provider, and a way to ship an Android app. This article compares five platforms on both the headline price and that wider list.
 
@@ -202,7 +202,7 @@ npx vybase import firebase --project prj_REPLACE_ME --users users.json --hash-co
 
 The best evaluation is to build the same small flow on two platforms: sign in, write a record protected by an owner rule, upload a file, and deploy. Start with [Vybase](https://vybase.in), create a project in the [Vybase Console](https://console.vybase.in), and follow the [documentation](https://docs.vybase.in).
 
-— Hamza Ali · Founder & CEO, Zyvraon Terminals Pvt Ltd
+— Hamza Ali · Founder & CEO, Zyvraon
 
 ## Sources
 

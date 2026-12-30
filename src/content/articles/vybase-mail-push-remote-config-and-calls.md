@@ -4,7 +4,7 @@ description: "A practical guide to transactional email, Vybase Mail inboxes, pus
 pubDate: 2026-12-27T00:24:00Z
 category: Feature
 author: Hamza Ali
-authorRole: "Founder & CEO, Zyvraon Terminals Pvt Ltd"
+authorRole: "Founder & CEO, Zyvraon"
 featured: false
 cover: /images/articles/vybase-mail-push-remote-config-and-calls-cover.png
 coverAlt: "Email, push, calls, and growth — Vybase"
@@ -219,4 +219,4 @@ Each service has its own retention period; function logs, for example, are kept 
 
 Open your project in the [Vybase Console](https://console.vybase.in), read the [email](https://docs.vybase.in/email/), [push](https://docs.vybase.in/push/), and [calls](https://docs.vybase.in/calls/) documentation, or explore [Vybase](https://vybase.in).
 
-— Hamza Ali · Founder & CEO, Zyvraon Terminals Pvt Ltd
+— Hamza Ali · Founder & CEO, Zyvraon

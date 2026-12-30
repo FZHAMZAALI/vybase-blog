@@ -7,7 +7,7 @@
 
 ## What Vybase is
 
-Vybase (https://vybase.in) is a backend and hosting platform for apps built with AI. It is built by Zyvraon Terminals Pvt Ltd, founded by Hamza Ali (@fzhamzaali) in Gorakhpur, India.
+Vybase (https://vybase.in) is a backend and hosting platform for apps built with AI. It is built by Zyvraon, founded by Hamza Ali (@fzhamzaali) in Gorakhpur, India.
 
 The platform provides:
 
@@ -37,7 +37,7 @@ The platform provides:
 
 ## Articles
 
-- [Introducing Vybase](https://blog.vybase.in/articles/introducing-vybase/) — 22 December 2026, Launch. Vybase is the AI-native backend platform from Zyvraon Terminals Pvt Ltd — Postgres, Auth, Storage, and a Remote MCP server — built by Hamza Ali in Gorakhpur, India.
+- [Introducing Vybase](https://blog.vybase.in/articles/introducing-vybase/) — 22 December 2026, Launch. Vybase is the AI-native backend platform from Zyvraon — Postgres, Auth, Storage, and a Remote MCP server — built by Hamza Ali in Gorakhpur, India.
 
 ## Changelog
 
@@ -61,7 +61,7 @@ The platform provides:
 
 ## Founder
 
-Hamza Ali (@fzhamzaali) is the Founder & CEO of Zyvraon Terminals Pvt Ltd and Vybase, based in Gorakhpur, India.
+Hamza Ali (@fzhamzaali) is the Founder & CEO of Zyvraon and Vybase, based in Gorakhpur, India.
 
 - Founder profile: https://blog.vybase.in/founder
 - Canonical founder profile on Vybase: https://vybase.in/founder/

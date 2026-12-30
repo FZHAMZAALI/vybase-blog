@@ -4,7 +4,7 @@ description: "Deploy a website, store public and private files in Cloudflare R2,
 pubDate: 2026-12-27T00:26:00Z
 category: Feature
 author: Hamza Ali
-authorRole: "Founder & CEO, Zyvraon Terminals Pvt Ltd"
+authorRole: "Founder & CEO, Zyvraon"
 featured: false
 cover: /images/articles/vybase-hosting-storage-and-edge-functions-cover.png
 coverAlt: "Hosting, storage, and functions — Vybase"
@@ -269,4 +269,4 @@ A reasonable order for adopting these services is to deploy the frontend first, 
 
 Deploy your first site from the [Vybase Console](https://console.vybase.in). Read the guides for [hosting](https://docs.vybase.in/hosting/), [functions](https://docs.vybase.in/functions/), and [queues](https://docs.vybase.in/queues/), or explore [Vybase](https://vybase.in).
 
-— Hamza Ali · Founder & CEO, Zyvraon Terminals Pvt Ltd
+— Hamza Ali · Founder & CEO, Zyvraon

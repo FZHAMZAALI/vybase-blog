@@ -4,7 +4,7 @@ description: "Connect coding assistants to your Vybase backend through remote MC
 pubDate: 2026-12-27T00:25:00Z
 category: Feature
 author: Hamza Ali
-authorRole: "Founder & CEO, Zyvraon Terminals Pvt Ltd"
+authorRole: "Founder & CEO, Zyvraon"
 featured: false
 cover: /images/articles/vybase-remote-mcp-and-ai-for-apps-cover.png
 coverAlt: "Remote MCP and AI for apps — Vybase"
@@ -187,4 +187,4 @@ The Console also includes Vybase AI, an assistant that uses the same management 
 
 Connect your editor using the [Vybase AI and MCP documentation](https://docs.vybase.in/ai-mcp), configure a model in the [Vybase Console](https://console.vybase.in), or learn more at [Vybase](https://vybase.in).
 
-— Hamza Ali · Founder & CEO, Zyvraon Terminals Pvt Ltd
+— Hamza Ali · Founder & CEO, Zyvraon

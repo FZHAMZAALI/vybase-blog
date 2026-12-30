@@ -4,7 +4,7 @@ description: "Build multi-step forms, conditional surveys, and auto-scored quizz
 pubDate: 2026-12-27T00:29:00Z
 category: Launch
 author: Hamza Ali
-authorRole: "Founder & CEO, Zyvraon Terminals Pvt Ltd"
+authorRole: "Founder & CEO, Zyvraon"
 featured: false
 cover: /images/articles/vybase-visual-form-builder-cover.png
 coverAlt: "Vybase Visual Form Builder — Vybase"
@@ -165,7 +165,7 @@ When a project reaches its monthly limit, new submissions are rejected until the
 
 Create a form in the [Vybase Console](https://console.vybase.in), read the [Forms documentation](https://docs.vybase.in/forms/), or learn more about [Vybase](https://vybase.in).
 
-— Hamza Ali · Founder & CEO, Zyvraon Terminals Pvt Ltd
+— Hamza Ali · Founder & CEO, Zyvraon
 
 ## Sources
 

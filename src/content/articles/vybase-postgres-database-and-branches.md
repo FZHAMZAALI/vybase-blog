@@ -4,7 +4,7 @@ description: "How to combine Postgres SQL tables and document collections in Vyb
 pubDate: 2026-12-27T00:28:00Z
 category: Feature
 author: Hamza Ali
-authorRole: "Founder & CEO, Zyvraon Terminals Pvt Ltd"
+authorRole: "Founder & CEO, Zyvraon"
 featured: false
 cover: /images/articles/vybase-postgres-database-and-branches-cover.png
 coverAlt: "Postgres, realtime, and branches — Vybase"
@@ -239,4 +239,4 @@ If a SQL database exceeds its size limit, it becomes read-only until you delete 
 
 Create a database in the [Vybase Console](https://console.vybase.in). The [SQL documentation](https://docs.vybase.in/sql/) and [branches guide](https://docs.vybase.in/branches/) cover configuration in more detail, and [Vybase](https://vybase.in) has an overview of the rest of the platform.
 
-— Hamza Ali · Founder & CEO, Zyvraon Terminals Pvt Ltd
+— Hamza Ali · Founder & CEO, Zyvraon

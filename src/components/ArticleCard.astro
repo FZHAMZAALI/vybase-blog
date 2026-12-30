@@ -17,7 +17,7 @@ interface Props {
 
 const { id, title, description, category, author, authorRole, pubDate, body, cover, coverAlt } = Astro.props;
 const href = `/articles/${slugFromId(id)}`;
-const role = author === 'Hamza Ali' ? 'Founder & CEO, Zyvraon Terminals Pvt Ltd' : authorRole;
+const role = author === 'Hamza Ali' ? 'Founder & CEO, Zyvraon' : authorRole;
 ---
 
 <article class="article-card" data-category={category}>

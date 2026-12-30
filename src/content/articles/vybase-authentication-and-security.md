@@ -4,7 +4,7 @@ description: "Add Google, WhatsApp, SMS, email, and passkey sign-in to your app,
 pubDate: 2026-12-27T00:27:00Z
 category: Feature
 author: Hamza Ali
-authorRole: "Founder & CEO, Zyvraon Terminals Pvt Ltd"
+authorRole: "Founder & CEO, Zyvraon"
 featured: false
 cover: /images/articles/vybase-authentication-and-security-cover.png
 coverAlt: "Authentication and security — Vybase"
@@ -12,7 +12,7 @@ coverAlt: "Authentication and security — Vybase"
 
 Authentication is often the first integration that delays a launch. You need a Google consent screen, an SMS provider, redirect URLs, session handling, and rules that stop one user from reading another user's data. Vybase Auth puts those pieces in the same project as your database and storage.
 
-This guide covers Zero-Setup Google Sign-In, WhatsApp OTP, and SMS OTP first, then email passwords, passkeys, signing in with a Zyvraon Terminals Pvt Ltd account, and the security controls around them.
+This guide covers Zero-Setup Google Sign-In, WhatsApp OTP, and SMS OTP first, then email passwords, passkeys, signing in with a Zyvraon account, and the security controls around them.
 
 ## Zero-Setup Google Sign-In
 
@@ -158,9 +158,9 @@ if (r.data?.mfa?.required === "verify") {
 
 The hosted login page handles this flow automatically.
 
-## Sign in with Zyvraon Terminals Pvt Ltd
+## Sign in with Zyvraon
 
-Your app can offer "Continue with Zyvraon Terminals Pvt Ltd" alongside other providers. The SDK provider identifier remains `zyvraon`:
+Your app can offer "Continue with Zyvraon" alongside other providers. The SDK provider identifier remains `zyvraon`:
 
 ```js
 await zyv.auth.signInWithOAuth({
@@ -231,7 +231,7 @@ Before launch, test your rules as three different callers: signed out, the owner
 
 Enable sign-in methods in the [Vybase Console](https://console.vybase.in), read the [authentication documentation](https://docs.vybase.in/auth/), or start from [Vybase](https://vybase.in).
 
-— Hamza Ali · Founder & CEO, Zyvraon Terminals Pvt Ltd
+— Hamza Ali · Founder & CEO, Zyvraon
 
 ## Sources
 

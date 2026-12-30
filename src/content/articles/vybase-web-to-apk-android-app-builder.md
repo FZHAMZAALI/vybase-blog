@@ -4,7 +4,7 @@ description: "Package a Vybase-hosted web app as a signed Android APK and Google
 pubDate: 2026-12-27T00:23:00Z
 category: Feature
 author: Hamza Ali
-authorRole: "Founder & CEO, Zyvraon Terminals Pvt Ltd"
+authorRole: "Founder & CEO, Zyvraon"
 featured: false
 cover: /images/articles/vybase-web-to-apk-android-app-builder-cover.png
 coverAlt: "From web app to Android APK — Vybase"
@@ -90,7 +90,7 @@ When the build is ready, download the APK or scan the **Install on phone** QR co
 
 **Google Play:** download the AAB and follow the guided steps in the Console. Create the app in Google Play Console, upload the bundle, and paste Google's app-signing fingerprint back into Vybase. Google Play App Signing can re-sign your app, and Android will show a browser bar unless the website's asset links include the fingerprint that actually signed the installed app.
 
-**Zyvraon Terminals Pvt Ltd App Store:** you can publish directly from Vybase without creating a second account. The listing form is prefilled from your site's metadata and screenshots from the build. Review the description, category, and content rating before publishing.
+**Zyvraon App Store:** you can publish directly from Vybase without creating a second account. The listing form is prefilled from your site's metadata and screenshots from the build. Review the description, category, and content rating before publishing.
 
 Google Play has its own review policies. Packaging a site successfully does not guarantee that Play will approve the listing.
 
@@ -157,4 +157,4 @@ Because ordinary website changes do not require a rebuild, the Free allowance is
 
 Deploy your site from the [Vybase Console](https://console.vybase.in), read the [Android build documentation](https://docs.vybase.in/android/), or start with [Vybase](https://vybase.in).
 
-— Hamza Ali · Founder & CEO, Zyvraon Terminals Pvt Ltd
+— Hamza Ali · Founder & CEO, Zyvraon

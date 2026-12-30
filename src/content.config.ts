@@ -11,7 +11,7 @@ const articles = defineCollection({
     updatedDate: z.coerce.date().optional(),
     category: z.enum(['Launch', 'News', 'Feature', 'Engineering', 'Guides']),
     author: z.string().default('Hamza Ali'),
-    authorRole: z.string().default('Founder & CEO at Zyvraon Terminals Pvt Ltd'),
+    authorRole: z.string().default('Founder & CEO at Zyvraon'),
     cover: z.string().optional(),
     coverAlt: z.string().optional(),
     featured: z.boolean().default(false),

@@ -18,7 +18,7 @@ const slug = slugFromId(article.id);
 const canonicalPath = `/articles/${slug}/`;
 const canonical = new URL(canonicalPath, Astro.site).href;
 const isFounder = article.data.author === 'Hamza Ali';
-const authorRole = isFounder ? 'Founder & CEO, Zyvraon Terminals Pvt Ltd' : article.data.authorRole;
+const authorRole = isFounder ? 'Founder & CEO, Zyvraon' : article.data.authorRole;
 const portrait = '/images/hamza-ali-fzhamzaali-founder-zyvraon-vybase.jpg';
 const toc = headings.filter((heading) => heading.depth === 2);
 const image = new URL(article.data.cover ?? '/og.png', Astro.site).href;
@@ -43,13 +43,13 @@ const jsonLd = [
       jobTitle: isFounder ? 'Founder & CEO' : article.data.authorRole,
       ...(isFounder ? {
         url: 'https://blog.vybase.in/founder',
-        worksFor: { '@type': 'Organization', name: 'Zyvraon Terminals Pvt Ltd', url: 'https://vybase.in' },
+        worksFor: { '@type': 'Organization', name: 'Zyvraon', url: 'https://vybase.in' },
       } : {}),
     },
     publisher: {
       '@type': 'Organization',
       '@id': 'https://vybase.in/#organization',
-      name: 'Zyvraon Terminals Pvt Ltd',
+      name: 'Zyvraon',
       url: 'https://vybase.in',
       logo: { '@type': 'ImageObject', url: 'https://blog.vybase.in/favicon.svg' },
     },
