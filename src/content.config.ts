@@ -11,9 +11,13 @@ const articles = defineCollection({
     updatedDate: z.coerce.date().optional(),
     category: z.enum(['Launch', 'News', 'Feature', 'Engineering', 'Guides']),
     author: z.string().default('Hamza Ali'),
-    authorRole: z.string().default('Founder & CEO at Zyvraon Terminals Pvt Ltd'),
+    authorRole: z.string().default('Founder & CEO at Vybase Platforms'),
     cover: z.string().optional(),
     coverAlt: z.string().optional(),
+    /** The article in three or four sentences: shown at its top, and in llms-full.txt. */
+    points: z.array(z.string()).max(5).default([]),
+    /** Questions people really ask. Shown at the end and marked up as FAQPage. */
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
   }),
@@ -27,7 +31,7 @@ const changelog = defineCollection({
     pubDate: z.coerce.date(),
     types: z.array(z.enum(['New', 'Improved', 'Beta', 'Breaking', 'Security'])).min(1),
     areas: z
-      .array(z.enum(['Database', 'Auth', 'Storage', 'MCP', 'CLI', 'SDKs', 'Console']))
+      .array(z.enum(['Database', 'Auth', 'Storage', 'MCP', 'CLI', 'SDKs', 'Console', 'Payments', 'Hosting']))
       .min(1),
     whatsNew: z.string(),
     whyItMatters: z.string(),

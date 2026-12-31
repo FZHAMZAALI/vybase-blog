@@ -1,13 +1,19 @@
 ---
-title: "Vybase Hosting, R2 Storage, Serverless Functions, and Background Queues"
-description: "Deploy a website, store public and private files in Cloudflare R2, run TypeScript functions, and move slow work into retryable background queues."
+title: "Vybase Hosting, File Storage, Serverless Functions, and Background Queues"
+description: "Deploy a website, store public and private files, run TypeScript functions, and move slow work into retryable background queues."
 pubDate: 2026-12-27T00:26:00Z
 category: Feature
 author: Hamza Ali
-authorRole: "Founder & CEO, Zyvraon Terminals Pvt Ltd"
+authorRole: "Founder & CEO, Vybase Platforms"
 featured: false
 cover: /images/articles/vybase-hosting-storage-and-edge-functions-cover.png
 coverAlt: "Hosting, storage, and functions — Vybase"
+updatedDate: 2026-12-31
+points:
+  - "One project has hosting, file storage, functions and background queues, so a release needs no second provider."
+  - "Hosting covers static sites and server-rendered ones such as Next.js, Nuxt, SvelteKit, Astro and Remix. Python, Go and Docker aren't supported."
+  - "Free has 5 GB of files, and one file can be up to 5 GB. Any S3 tool can connect."
+  - "Functions run in Mumbai, close to the database."
 ---
 
 A typical web release needs a place to serve the frontend, a bucket for user files, server-side code for secrets and webhooks, and a background worker for jobs that should not hold up a request. Vybase includes all four in one project. This article shows how they fit together using an online shop as an example.
@@ -15,7 +21,7 @@ A typical web release needs a place to serve the frontend, a bucket for user fil
 ```text
 Customer browser
    |-- static pages ------> CDN <---- Vybase Hosting
-   |-- file upload -------> Storage API ---> Cloudflare R2
+   |-- file upload -------> Storage API ---> Buckets
    |-- API request -------> Vybase Function ---> Postgres
                                   |
                                   +--> Queue ---> worker function
@@ -78,11 +84,11 @@ Every deployment is scanned for leaked secret keys. If the scanner finds one, it
 
 Once a site is live, you can package it as a signed Android app without setting up Android Studio. See [Vybase Web-to-APK](https://blog.vybase.in/articles/vybase-web-to-apk-android-app-builder/).
 
-![Overview: Hosting; R2 Storage; Functions; Queues](https://blog.vybase.in/images/articles/vybase-hosting-storage-and-edge-functions-overview.png)
+![Overview: Hosting; File storage; Functions; Queues](https://blog.vybase.in/images/articles/vybase-hosting-storage-and-edge-functions-overview.png)
 
-## Store files in Cloudflare R2
+## Store files in buckets
 
-Vybase Storage keeps uploaded objects in Cloudflare R2. Your application talks to Vybase buckets, and Vybase enforces bucket permissions before serving or accepting a file.
+Vybase Storage keeps uploaded files in object storage. Your application talks to buckets, and Vybase enforces bucket permissions before serving or accepting a file.
 
 Use a **public bucket** for product photos and other assets anyone may view. Use a **private bucket** for invoices, identity documents, and user uploads. By default, signed-in users can upload only inside their own `<user_id>/` folder.
 
@@ -132,7 +138,7 @@ For backups or existing tooling, create S3 access keys under Console → Storage
 
 | Storage limit | Free | Launch | Pro | Studio |
 | --- | ---: | ---: | ---: | ---: |
-| File storage per account | 2 GB | 10 GB | 25 GB | 100 GB |
+| File storage per account | 5 GB | 10 GB | 25 GB | 100 GB |
 
 ## Write server functions
 
@@ -269,4 +275,4 @@ A reasonable order for adopting these services is to deploy the frontend first, 
 
 Deploy your first site from the [Vybase Console](https://console.vybase.in). Read the guides for [hosting](https://docs.vybase.in/hosting/), [functions](https://docs.vybase.in/functions/), and [queues](https://docs.vybase.in/queues/), or explore [Vybase](https://vybase.in).
 
-— Hamza Ali · Founder & CEO, Zyvraon Terminals Pvt Ltd
+— Hamza Ali · Founder & CEO, Vybase Platforms

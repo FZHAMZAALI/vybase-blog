@@ -4,10 +4,16 @@ description: "How to combine Postgres SQL tables and document collections in Vyb
 pubDate: 2026-12-27T00:28:00Z
 category: Feature
 author: Hamza Ali
-authorRole: "Founder & CEO, Zyvraon Terminals Pvt Ltd"
+authorRole: "Founder & CEO, Vybase Platforms"
 featured: false
 cover: /images/articles/vybase-postgres-database-and-branches-cover.png
 coverAlt: "Postgres, realtime, and branches — Vybase"
+updatedDate: 2026-12-31
+points:
+  - "A Vybase project has both on PostgreSQL: SQL tables and collections of JSON documents."
+  - "Use documents for live and offline data, and SQL for orders, stock and reports."
+  - "A new SQL table is closed to the app until you write its rules."
+  - "Branches let you test a change of the structure before it reaches real data."
 ---
 
 Most apps need two kinds of data storage. A booking system wants relational tables, foreign keys, and constraints. A user activity feed or a flexible settings object is often easier as a JSON document. Vybase gives each project both, on PostgreSQL, and adds realtime updates, offline sync, and branches for testing changes.
@@ -229,9 +235,8 @@ npx vybase export prj_REPLACE_ME --out backup.zip
 
 | Limit | Free | Launch | Pro | Studio |
 | --- | ---: | ---: | ---: | ---: |
-| Document storage | 1 GB | 2 GB | 5 GB | 20 GB |
+| Database storage, documents and SQL together | 1 GB | 3 GB | 7 GB | 30 GB |
 | Document requests/month | 3,000,000 | 5,000,000 | 10,000,000 | 50,000,000 |
-| SQL storage | 512 MB | 1 GB | 2 GB | 10 GB |
 | SQL connections | 5 | 10 | 20 | 40 |
 | Branches | 0 | 1 | 3 | 5 |
 
@@ -239,4 +244,4 @@ If a SQL database exceeds its size limit, it becomes read-only until you delete 
 
 Create a database in the [Vybase Console](https://console.vybase.in). The [SQL documentation](https://docs.vybase.in/sql/) and [branches guide](https://docs.vybase.in/branches/) cover configuration in more detail, and [Vybase](https://vybase.in) has an overview of the rest of the platform.
 
-— Hamza Ali · Founder & CEO, Zyvraon Terminals Pvt Ltd
+— Hamza Ali · Founder & CEO, Vybase Platforms

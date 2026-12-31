@@ -4,13 +4,18 @@ description: "An honest comparison of pricing, free-tier limits, Indian regions,
 pubDate: 2026-12-27T00:30:00Z
 category: Guides
 author: Hamza Ali
-authorRole: "Founder & CEO, Zyvraon Terminals Pvt Ltd"
+authorRole: "Founder & CEO, Vybase Platforms"
 featured: true
 cover: /images/articles/vybase-vs-firebase-supabase-neon-cover.png
 coverAlt: "Choosing a backend in 2026 — Vybase"
+updatedDate: 2026-12-31
+points:
+  - "Choose Vybase if you want WhatsApp codes, prices in rupees, email and Android builds in one place."
+  - "Choose Firebase for its mature mobile tools, Supabase for deep Postgres control, Neon for a serverless Postgres alone, Appwrite if you want to host it yourself."
+  - "Prices were read on the providers' own pages on 27 December 2026, and Vybase's own limits again on 31 December."
 ---
 
-*Disclosure: I founded Vybase, which is built by Zyvraon Terminals Pvt Ltd. This comparison uses each provider's public pricing and documentation as checked on 27 December 2026. Prices change, so follow the linked sources before committing a production budget.*
+*Disclosure: I founded Vybase, which is made by Vybase Platforms. This comparison uses each provider's public pricing and documentation as checked on 27 December 2026. Prices change, so follow the linked sources before committing a production budget.*
 
 Picking a backend usually starts with the database and ends with a list of extra vendors: somewhere to host the frontend, an email service, a form handler, an SMS provider, and a way to ship an Android app. This article compares five platforms on both the headline price and that wider list.
 
@@ -44,10 +49,9 @@ Most Vybase limits apply to the developer account. Form submissions are counted 
 | --- | ---: | ---: | ---: | ---: |
 | Monthly price | ₹0 | ₹299 | ₹499 | ₹1,999 |
 | Projects | 10 | 20 | 50 | 100 |
-| Document database | 1 GB | 2 GB | 5 GB | 20 GB |
-| SQL database | 512 MB | 1 GB | 2 GB | 10 GB |
+| Database, documents and SQL together | 1 GB | 3 GB | 7 GB | 30 GB |
 | Document database requests/month | 3,000,000 | 5,000,000 | 10,000,000 | 50,000,000 |
-| File storage | 2 GB | 10 GB | 25 GB | 100 GB |
+| File storage | 5 GB | 10 GB | 25 GB | 100 GB |
 | Function calls/month | 500,000 | 1,000,000 | 2,000,000 | 10,000,000 |
 | Database branches | 0 | 1 | 3 | 5 |
 | Custom domains | 3 | 5 | 10 | 30 |
@@ -62,7 +66,7 @@ These meters are not identical. Firestore counts reads, writes, and deletes sepa
 | --- | --- | --- | --- | --- | --- |
 | Database | 1 GB documents + 512 MB SQL | Firestore 1 GiB | 500 MB database | 1 GB/project, 20 GB/account | 500K reads and 250K writes/month |
 | Database usage | 3,000,000 document requests/month | 50K reads, 20K writes, 20K deletes/day | Unlimited API requests | 100 CU-hours/project | Shared across projects |
-| File storage | 2 GB | Cloud Storage requires Blaze | 1 GB | 5 GB/project | 2 GB |
+| File storage | 5 GB | Cloud Storage requires Blaze | 1 GB | 5 GB/project | 2 GB |
 | Projects | 10 | Not listed on pricing page | 2 active | 100 | 2 |
 | Database branches | Paid plans | Not listed as a Firestore feature | Not included on Free | 10/project | 3 environments/project on Pro |
 | Backups | Daily encrypted document backups, 3 days | Varies by product | No automatic backups on Free | 6-hour history window | No backups on Free |
@@ -90,7 +94,7 @@ Vybase sends warnings at 80% and 100% of major limits. Messaging and calls can c
 | Primary data model | Postgres SQL plus JSON document collections stored in Postgres | Firestore and Realtime Database; SQL Connect for Postgres | Postgres | Postgres | TablesDB; DocumentsDB, VectorsDB, PostgreSQL, and MySQL on paid plans |
 | Authentication | Email, social login, email/SMS/WhatsApp OTP, passkeys, guests | Firebase Authentication | Supabase Auth | Managed Better Auth | Appwrite Auth |
 | Realtime | Document updates, broadcast, presence | Firestore and Realtime Database listeners | Supabase Realtime | Realtime in beta | Appwrite Realtime |
-| Object storage | Cloudflare R2-backed buckets | Cloud Storage for Firebase | Supabase Storage | Object storage | Appwrite Storage |
+| Object storage | Buckets with an S3-compatible API | Cloud Storage for Firebase | Supabase Storage | Object storage | Appwrite Storage |
 | Website hosting | Static and server-rendered sites, GitHub builds, previews | Firebase Hosting and App Hosting | Use a separate frontend host | Use a separate frontend host | Appwrite Sites |
 | Server functions | Sandboxed TypeScript/JavaScript, cron, triggers, queues, workflows | Cloud Functions | Edge Functions, queues, cron | Functions | Functions |
 | Visual form builder | Yes, plus HTML form endpoints | Not a built-in product | Not a built-in product | Not a built-in product | Not a built-in product |
@@ -132,7 +136,7 @@ Firebase is as easy as Vybase for basic Google sign-in. The bigger difference is
 
 **Transactional email and Vybase Mail.** Every Vybase plan includes 5,000 transactional emails per month, sent from a server or function with a secret key. You can use the shared sender or verify your own domain. Vybase Mail is separate: it gives people real inboxes. A verified account can create two free mailboxes at inbox.vybase.in, each 100 MB, and use custom-domain mailboxes according to the plan. With Firebase or Supabase, application email beyond authentication and team inboxes generally requires additional services. Read more in [Vybase Mail, Push, Remote Config, and Calls](https://blog.vybase.in/articles/vybase-mail-push-remote-config-and-calls/).
 
-**R2 object storage.** Vybase stores uploaded files in Cloudflare R2 behind public or private buckets. The Free plan includes 2 GB. Buckets support per-user folders, signed links, image resizing, resumable uploads for files up to 5 GB, and an S3-compatible API. Firebase Cloud Storage requires the Blaze plan. Supabase Free includes 1 GB, Appwrite Free 2 GB, and Neon Free 5 GB per project. See [Vybase Hosting, Storage, Functions, and Queues](https://blog.vybase.in/articles/vybase-hosting-storage-and-edge-functions/).
+**Object storage.** Vybase stores uploaded files in public or private buckets. The Free plan includes 5 GB. Buckets support per-user folders, signed links, image resizing, resumable uploads for files up to 5 GB, and an S3-compatible API. Firebase Cloud Storage requires the Blaze plan. Supabase Free includes 1 GB, Appwrite Free 2 GB, and Neon Free 5 GB per project. See [Vybase Hosting, Storage, Functions, and Queues](https://blog.vybase.in/articles/vybase-hosting-storage-and-edge-functions/).
 
 **Web-to-APK.** Deploy a web app to Vybase Hosting, open the site's Android app settings, and build a signed APK for direct installation and an AAB for Google Play. The result is a Trusted Web Activity: the live site runs full screen with its own icon and splash screen. It is not a rewrite into native Android UI, and it does not produce iOS apps. With the other four platforms, you would normally run a separate packaging tool such as Bubblewrap or PWABuilder. See [turning a web app into an Android app](https://blog.vybase.in/articles/vybase-web-to-apk-android-app-builder/).
 
@@ -181,7 +185,7 @@ Browser / Android app
 CDN (static site, public files) ---> Vybase API, Mumbai
                                       |-- Auth and access rules
                                       |-- Postgres: documents + SQL
-                                      |-- R2: files, sites, mail
+                                      |-- Object storage: files, sites, mail
                                       |-- Functions and queues
                                       |-- Email, push, calls
 ```
@@ -202,7 +206,7 @@ npx vybase import firebase --project prj_REPLACE_ME --users users.json --hash-co
 
 The best evaluation is to build the same small flow on two platforms: sign in, write a record protected by an owner rule, upload a file, and deploy. Start with [Vybase](https://vybase.in), create a project in the [Vybase Console](https://console.vybase.in), and follow the [documentation](https://docs.vybase.in).
 
-— Hamza Ali · Founder & CEO, Zyvraon Terminals Pvt Ltd
+— Hamza Ali · Founder & CEO, Vybase Platforms
 
 ## Sources
 

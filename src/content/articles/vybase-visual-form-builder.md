@@ -4,10 +4,15 @@ description: "Build multi-step forms, conditional surveys, and auto-scored quizz
 pubDate: 2026-12-27T00:29:00Z
 category: Launch
 author: Hamza Ali
-authorRole: "Founder & CEO, Zyvraon Terminals Pvt Ltd"
+authorRole: "Founder & CEO, Vybase Platforms"
 featured: false
 cover: /images/articles/vybase-visual-form-builder-cover.png
 coverAlt: "Vybase Visual Form Builder — Vybase"
+updatedDate: 2026-12-31
+points:
+  - "Build a form from 15 templates by dragging fields, without code."
+  - "It can have several pages, questions that depend on answers, and quizzes that mark themselves."
+  - "Share it as a link, inside a page or as a popup. Answers come with charts and a CSV file."
 ---
 
 Vybase Forms now includes a visual form builder. You can start from a template, arrange fields, add conditional logic, publish a hosted link, and review responses in the same Vybase project as your database, hosting, and email. If you prefer to write your own HTML, the original form endpoints still work.
@@ -165,7 +170,7 @@ When a project reaches its monthly limit, new submissions are rejected until the
 
 Create a form in the [Vybase Console](https://console.vybase.in), read the [Forms documentation](https://docs.vybase.in/forms/), or learn more about [Vybase](https://vybase.in).
 
-— Hamza Ali · Founder & CEO, Zyvraon Terminals Pvt Ltd
+— Hamza Ali · Founder & CEO, Vybase Platforms
 
 ## Sources
 

@@ -15,10 +15,10 @@ export async function GET(context) {
       title: entry.data.title,
       description: entry.data.description,
       pubDate: entry.data.pubDate,
-      link: `/changelog#${slugFromId(entry.id)}`,
+      link: `/changelog/#${slugFromId(entry.id)}`,
       categories: [...entry.data.types, ...entry.data.areas],
     })),
-    customData: '<language>en-in</language><copyright>© 2026 Zyvraon Terminals Pvt Ltd</copyright>',
-    trailingSlash: false,
+    customData: '<language>en-in</language><copyright>© 2026 Vybase Platforms</copyright>',
+    trailingSlash: true,
   });
 }
