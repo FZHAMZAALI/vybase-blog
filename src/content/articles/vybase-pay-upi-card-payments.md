@@ -1,6 +1,6 @@
 ---
 title: "Vybase Pay in Test Mode: Build Your Checkout First"
-description: "Set up a practice shop in Vybase Pay, share a payment link, approve a test payment and refund it. Real payments are not open yet."
+description: "Set up a practice shop in Vybase Pay, share a payment link, approve a test payment and refund it. No real money moves."
 pubDate: 2027-01-01T06:00:00Z
 category: Feature
 author: Hamza Ali
@@ -9,27 +9,27 @@ featured: false
 cover: /images/articles/vybase-pay-upi-card-payments-cover.png
 coverAlt: "Vybase Pay in Test Mode: Build Your Checkout First"
 points:
-  - "Vybase Pay is in test mode today. You can build and try the whole checkout, and no real money moves."
-  - "Real payments are not open yet, so don't promise them to your buyers."
+  - "In test mode you can build and try the whole Vybase Pay checkout, and no real money moves."
+  - "You need no paperwork to practise. Keep identity papers and bank details out of tests."
   - "Your server decides that an order is paid. A message in the browser is never proof."
 faq:
   - q: "What is Vybase Pay?"
-    a: "Vybase Pay is the payments part of Vybase, made for apps, websites and shops in India. It has a checkout, payment links, printed QR codes, a counter screen, refunds and GST invoices. Today all of it runs with test payments."
-  - q: "Can I take real money with Vybase Pay today?"
-    a: "No. Real payments are not open yet. Every shop works in test mode, where a practice bank answers and no money moves."
+    a: "Vybase Pay is the payments part of Vybase, made for apps, websites and shops in India. It has a checkout, payment links, printed QR codes, a counter screen, refunds and GST invoices. This guide covers its test mode."
+  - q: "Does a test payment move real money?"
+    a: "No. In test mode a practice bank answers, and no money moves."
   - q: "Do I need documents to try it?"
     a: "No. A practice shop needs no paperwork. Keep identity papers and bank details out of tests."
   - q: "How do I know that an order is paid?"
     a: "Ask your server. Read the order there, or listen to the signed pay.paid webhook, and check the order, the amount and the mode. Deliver real goods only when the mode is live."
-  - q: "What will real payments cost?"
-    a: "There is no public rate yet. The fees shown in test mode are examples and don't tell you what a real payment will cost."
+  - q: "Are the fees in a test shop real?"
+    a: "No. They are examples, and they don't tell you what a real payment costs."
 ---
 
-Vybase Pay lets you build a checkout for your app, website or shop and try it from start to finish with test payments. A practice bank says yes, no or "please wait", and no real money moves. **Real payments are not open yet.** This guide shows what you can do today at [pay.vybase.in](https://pay.vybase.in).
+Vybase Pay lets you build a checkout for your app, website or shop and try it from start to finish with test payments. A practice bank says yes, no or "please wait", and no real money moves. This guide covers **test mode only**. You open it at [pay.vybase.in](https://pay.vybase.in).
 
 ![Overview: Practice shop; Checkout; Ways to sell; Server check](https://blog.vybase.in/images/articles/vybase-pay-upi-card-payments-overview.png)
 
-## What can you try today?
+## What can you try in test mode?
 
 Everything a shop needs is there to practise with. A shop belongs to one Vybase project, so make a new project for it and keep real customers out.
 
@@ -39,7 +39,7 @@ Everything a shop needs is there to practise with. A shop belongs to one Vybase 
 | Sell at a stall or a table | **QR codes & counter** | The right place and amount appear |
 | Send a list of items with a last day | A payment request | Quantities and the total, before you share it |
 | Run an offer | A coupon | The amount after the discount |
-| Try a membership | Subscriptions, in test only | The history of charges and the "Paid until" date |
+| Try a membership | Subscriptions | The history of charges and the "Paid until" date |
 | Take orders inside an app | The JavaScript SDK and webhooks | Your server checks the order before it delivers |
 
 ## How do you make a practice sale?
@@ -126,9 +126,9 @@ Keep test codes away from real customers. A test code can't take their money.
 
 ## What can test mode not do?
 
-- **Take real money.** Real payments are not open yet.
-- **Tell you a price.** There is no public rate, and the fees in test mode are only examples.
-- **Prove a subscription with a real bank.** Subscriptions run with the practice bank only.
+- **Take real money.** A test payment never moves any.
+- **Tell you a price.** The fees you see are only examples.
+- **Prove that a real bank says yes.** The practice bank answers every payment and every charge of a subscription.
 
 So use it for what it is good at: build the checkout, break it with **Try what goes wrong in real life**, and get your server's checks right. For the shop's own site, see [Vybase Hosting](https://blog.vybase.in/articles/vybase-hosting-storage-and-edge-functions/).
 
