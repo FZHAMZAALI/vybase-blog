@@ -4,10 +4,16 @@ description: "A practical guide to transactional email, Vybase Mail inboxes, pus
 pubDate: 2026-12-27T00:24:00Z
 category: Feature
 author: Hamza Ali
-authorRole: "Founder & CEO, Zyvraon Terminals Pvt Ltd"
+authorRole: "Founder & CEO, Vybase Platforms"
 featured: false
 cover: /images/articles/vybase-mail-push-remote-config-and-calls-cover.png
 coverAlt: "Email, push, calls, and growth — Vybase"
+updatedDate: 2026-12-31
+points:
+  - "Every plan includes 5,000 emails from your app a month."
+  - "Web push needs no separate project, and reaches Android apps built with Vybase."
+  - "Remote Config changes your app without a new release, and can test two versions against each other."
+  - "One-to-one voice and video calls are built in: 1,000 minutes a month on Free. Group calls aren't."
 ---
 
 After users can sign in and save data, an app still needs to reach them: an order receipt by email, a notification when the order is ready, a support conversation, or a video call. Vybase includes these services in the same project, along with remote configuration and analytics for changing and measuring the app after release.
@@ -67,7 +73,7 @@ A verified developer account can create two free mailboxes at `inbox.vybase.in` 
 
 | Plan | Custom-domain mailboxes | Size per mailbox | Mailbox sends/day |
 | --- | ---: | ---: | ---: |
-| Free | 2 | 100 MB | 500 |
+| Free | 2 | 1 GB | 500 |
 | Launch | 5 | 1 GB | 500 |
 | Pro | 20 | 1 GB | 1,000 |
 | Studio | 50 | 1 GB | 2,000 |
@@ -219,4 +225,4 @@ Each service has its own retention period; function logs, for example, are kept 
 
 Open your project in the [Vybase Console](https://console.vybase.in), read the [email](https://docs.vybase.in/email/), [push](https://docs.vybase.in/push/), and [calls](https://docs.vybase.in/calls/) documentation, or explore [Vybase](https://vybase.in).
 
-— Hamza Ali · Founder & CEO, Zyvraon Terminals Pvt Ltd
+— Hamza Ali · Founder & CEO, Vybase Platforms

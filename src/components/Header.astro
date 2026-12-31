@@ -1,7 +1,6 @@
 ---
 import Logo from './Logo.astro';
 const path = Astro.url.pathname;
-const isBlog = path === '/' || path === '/articles' || path.startsWith('/articles/');
 ---
 <header class="site-header">
   <div class="wrap header-inner">
@@ -11,10 +10,11 @@ const isBlog = path === '/' || path === '/articles' || path.startsWith('/article
       <span class="wordmark-blog">Blog</span>
     </a>
     <nav class="nav" aria-label="Primary">
-      <a href="/" aria-current={isBlog ? 'page' : undefined}>Blog</a>
-      <a href="https://vybase.in/docs">Docs</a>
+      <a href="/articles/" aria-current={path.startsWith('/articles/') ? 'page' : undefined}>Articles</a>
+      <a href="/changelog/" aria-current={path.startsWith('/changelog/') ? 'page' : undefined}>Changelog</a>
+      <a href="https://docs.vybase.in">Docs</a>
       <a href="https://console.vybase.in">Console</a>
-      <a class="btn btn-primary header-cta" href="https://vybase.in">Get Started <span aria-hidden="true">→</span></a>
+      <a class="btn btn-primary header-cta" href="https://console.vybase.in/sign-up">Start free <span aria-hidden="true">→</span></a>
     </nav>
     <details class="mobile-menu">
       <summary aria-label="Toggle navigation menu">
@@ -22,10 +22,11 @@ const isBlog = path === '/' || path === '/articles' || path.startsWith('/article
         <span>Menu</span>
       </summary>
       <nav class="mobile-nav" aria-label="Mobile">
-        <a href="/" aria-current={isBlog ? 'page' : undefined}>Blog</a>
-        <a href="https://vybase.in/docs">Docs</a>
+        <a href="/articles/" aria-current={path.startsWith('/articles/') ? 'page' : undefined}>Articles</a>
+      <a href="/changelog/" aria-current={path.startsWith('/changelog/') ? 'page' : undefined}>Changelog</a>
+        <a href="https://docs.vybase.in">Docs</a>
         <a href="https://console.vybase.in">Console</a>
-        <a class="btn btn-primary" href="https://vybase.in">Get Started <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary" href="https://console.vybase.in/sign-up">Start free <span aria-hidden="true">→</span></a>
       </nav>
     </details>
   </div>

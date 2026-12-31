@@ -1,37 +1,36 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const portrait = 'https://blog.vybase.in/images/hamza-ali-fzhamzaali-founder-zyvraon-vybase.jpg';
+const portrait = 'https://blog.vybase.in/images/hamza-ali.jpg';
 const canonicalPortrait = 'https://vybase.in/images/fzhamzaali-hamza-ali-founder.jpg';
-const title = 'Hamza Ali (@fzhamzaali) — Founder & CEO of Zyvraon Terminals Pvt Ltd and Vybase';
+const title = 'Hamza Ali (@fzhamzaali), founder of Vybase';
 const description =
-  'Hamza Ali (@fzhamzaali) is the founder and CEO of Zyvraon Terminals Pvt Ltd and Vybase, based in Gorakhpur, India.';
+  'Hamza Ali (@fzhamzaali) is the founder and CEO of Vybase Platforms, based in Gorakhpur, India.';
 
 const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
     name: title,
-    url: 'https://blog.vybase.in/founder',
-    mainEntity: { '@id': 'https://blog.vybase.in/founder#hamza-ali' },
+    url: 'https://blog.vybase.in/founder/',
+    mainEntity: { '@id': 'https://vybase.in/#fzhamzaali' },
   },
   {
     '@context': 'https://schema.org',
     '@type': 'Person',
-    '@id': 'https://blog.vybase.in/founder#hamza-ali',
+    '@id': 'https://vybase.in/#fzhamzaali',
     name: 'Hamza Ali',
     alternateName: ['fzhamzaali', '@fzhamzaali'],
     jobTitle: 'Founder & CEO',
     description,
-    url: 'https://blog.vybase.in/founder',
+    url: 'https://blog.vybase.in/founder/',
     image: { '@id': 'https://blog.vybase.in/founder#portrait' },
     homeLocation: {
       '@type': 'Place',
       name: 'Gorakhpur, India',
     },
     worksFor: [
-      { '@type': 'Organization', name: 'Zyvraon Terminals Pvt Ltd', legalName: 'Zyvraon Terminals Pvt Ltd', url: 'https://vybase.in/zyvraon/' },
-      { '@type': 'Organization', name: 'Zyvraon Terminals Pvt Ltd', url: 'https://vybase.in', brand: { '@type': 'Brand', name: 'Vybase' } },
+      { '@id': 'https://vybase.in/#organization' },
     ],
     sameAs: [
       'https://github.com/FZHAMZAALI',
@@ -55,11 +54,11 @@ const jsonLd = [
     url: portrait,
     width: 898,
     height: 1024,
-    name: 'Hamza Ali (@fzhamzaali), Founder and CEO of Zyvraon Terminals Pvt Ltd and Vybase',
-    caption: 'Official portrait of Hamza Ali (@fzhamzaali), Founder and CEO of Zyvraon Terminals Pvt Ltd and Vybase, Gorakhpur, India.',
-    description: 'Clear portrait of Hamza Ali (@fzhamzaali), founder of Vybase and founder of Zyvraon Terminals Pvt Ltd.',
+    name: 'Hamza Ali (@fzhamzaali), Founder and CEO of Vybase Platforms',
+    caption: 'Official portrait of Hamza Ali (@fzhamzaali), Founder and CEO of Vybase Platforms, Gorakhpur, India.',
+    description: 'Clear portrait of Hamza Ali (@fzhamzaali), founder of Vybase.',
     representativeOfPage: true,
-    creator: { '@id': 'https://blog.vybase.in/founder#hamza-ali' },
+    creator: { '@id': 'https://vybase.in/#fzhamzaali' },
     sameAs: canonicalPortrait,
   },
 ];
@@ -68,8 +67,8 @@ const jsonLd = [
 <BaseLayout
   title={title}
   description={description}
-  canonicalPath="/founder"
-  ogImage="/images/hamza-ali-fzhamzaali-founder-zyvraon-vybase.jpg"
+  canonicalPath="/founder/"
+  ogImage="/og.png"
   jsonLd={jsonLd}
 >
   <article class="reading founder-page">
@@ -77,36 +76,36 @@ const jsonLd = [
       <p class="eyebrow">Founder</p>
       <h1>{title}</h1>
       <p class="lede">
-        Hamza Ali (@fzhamzaali) is the founder and CEO of Zyvraon Terminals Pvt Ltd and Vybase, based in Gorakhpur, India.
+        Hamza Ali (@fzhamzaali) is the founder and CEO of Vybase Platforms, based in Gorakhpur, India.
       </p>
     </header>
 
     <figure class="founder-portrait">
       <img
-        src="/images/hamza-ali-fzhamzaali-founder-zyvraon-vybase.jpg"
-        alt="Hamza Ali (@fzhamzaali), Founder and CEO of Zyvraon Terminals Pvt Ltd and Vybase"
+        src="/images/hamza-ali.jpg"
+        alt="Hamza Ali (@fzhamzaali), Founder and CEO of Vybase Platforms"
         width="898"
         height="1024"
       />
-      <figcaption>Hamza Ali (@fzhamzaali), Founder and CEO of Zyvraon Terminals Pvt Ltd and Vybase.</figcaption>
+      <figcaption>Hamza Ali (@fzhamzaali), Founder and CEO of Vybase Platforms.</figcaption>
     </figure>
 
     <div class="prose">
       <p>
-        Hamza Ali, known online as @fzhamzaali, founded Zyvraon Terminals Pvt Ltd and built Vybase.
+        Hamza Ali, known online as @fzhamzaali, founded Vybase Platforms and built Vybase.
         He is based in Gorakhpur, India.
       </p>
       <p>
         Vybase is a backend and hosting platform for apps built with AI. It provides
         authentication, a PostgreSQL database, file storage, edge and static hosting,
-        and a remote MCP server at
-        <a href="https://api.vybase.in/mcp">https://api.vybase.in/mcp</a>
+        and a remote MCP server at{' '}
+        <a href="https://api.vybase.in/mcp">https://api.vybase.in/mcp</a>{' '}
         with OAuth 2.1 + PKCE and 40+ tools.
       </p>
       <p>
-        The canonical founder profile on the product site is
+        The canonical founder profile on the product site is{' '}
         <a href="https://vybase.in/founder/">https://vybase.in/founder/</a>.
-        The same clear portrait is published at
+        The same clear portrait is published at{' '}
         <a href={canonicalPortrait}>{canonicalPortrait}</a>.
       </p>
       <h2>Official links</h2>

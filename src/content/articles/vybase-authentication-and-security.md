@@ -4,15 +4,21 @@ description: "Add Google, WhatsApp, SMS, email, and passkey sign-in to your app,
 pubDate: 2026-12-27T00:27:00Z
 category: Feature
 author: Hamza Ali
-authorRole: "Founder & CEO, Zyvraon Terminals Pvt Ltd"
+authorRole: "Founder & CEO, Vybase Platforms"
 featured: false
 cover: /images/articles/vybase-authentication-and-security-cover.png
 coverAlt: "Authentication and security — Vybase"
+updatedDate: 2026-12-31
+points:
+  - "Google sign-in works without a Google Cloud project: turn it on and call the SDK."
+  - "WhatsApp and SMS codes are built in, with no Twilio or WhatsApp Business account. Free has 10 of each a month, paid plans 300 SMS and 600 WhatsApp codes."
+  - "Passkeys, magic links, two-step sign-in and a ready-made login page are included."
+  - "Passwords are stored as scrypt hashes, and leaked ones are refused."
 ---
 
 Authentication is often the first integration that delays a launch. You need a Google consent screen, an SMS provider, redirect URLs, session handling, and rules that stop one user from reading another user's data. Vybase Auth puts those pieces in the same project as your database and storage.
 
-This guide covers Zero-Setup Google Sign-In, WhatsApp OTP, and SMS OTP first, then email passwords, passkeys, signing in with a Zyvraon Terminals Pvt Ltd account, and the security controls around them.
+This guide covers Zero-Setup Google Sign-In, WhatsApp OTP, and SMS OTP first, then email passwords, passkeys, signing in with a Vybase account, and the security controls around them.
 
 ## Zero-Setup Google Sign-In
 
@@ -158,9 +164,9 @@ if (r.data?.mfa?.required === "verify") {
 
 The hosted login page handles this flow automatically.
 
-## Sign in with Zyvraon Terminals Pvt Ltd
+## Sign in with Vybase
 
-Your app can offer "Continue with Zyvraon Terminals Pvt Ltd" alongside other providers. The SDK provider identifier remains `zyvraon`:
+Your app can offer "Continue with Vybase" alongside other providers. The SDK provider identifier remains `zyvraon`:
 
 ```js
 await zyv.auth.signInWithOAuth({
@@ -231,7 +237,7 @@ Before launch, test your rules as three different callers: signed out, the owner
 
 Enable sign-in methods in the [Vybase Console](https://console.vybase.in), read the [authentication documentation](https://docs.vybase.in/auth/), or start from [Vybase](https://vybase.in).
 
-— Hamza Ali · Founder & CEO, Zyvraon Terminals Pvt Ltd
+— Hamza Ali · Founder & CEO, Vybase Platforms
 
 ## Sources
 

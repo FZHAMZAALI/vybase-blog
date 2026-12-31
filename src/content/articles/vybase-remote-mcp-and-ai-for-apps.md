@@ -4,10 +4,15 @@ description: "Connect coding assistants to your Vybase backend through remote MC
 pubDate: 2026-12-27T00:25:00Z
 category: Feature
 author: Hamza Ali
-authorRole: "Founder & CEO, Zyvraon Terminals Pvt Ltd"
+authorRole: "Founder & CEO, Vybase Platforms"
 featured: false
 cover: /images/articles/vybase-remote-mcp-and-ai-for-apps-cover.png
 coverAlt: "Remote MCP and AI for apps — Vybase"
+updatedDate: 2026-12-31
+points:
+  - "Connect Claude, ChatGPT or Cursor with one address: https://api.vybase.in/mcp. No secret key is pasted into the AI."
+  - "The assistant can create projects, set up sign-in, manage data and deploy, with more than 40 tools."
+  - "AI for Apps is something else: it lets your app's users talk to a model without seeing your key."
 ---
 
 Vybase has two separate AI features. The **Remote MCP Server** lets a developer's AI client, such as Cursor, Claude, or ChatGPT, operate a Vybase backend. **AI for Apps** lets the end users of your application call a language model without exposing your model-provider key. They solve different problems and use different credentials.
@@ -187,4 +192,4 @@ The Console also includes Vybase AI, an assistant that uses the same management 
 
 Connect your editor using the [Vybase AI and MCP documentation](https://docs.vybase.in/ai-mcp), configure a model in the [Vybase Console](https://console.vybase.in), or learn more at [Vybase](https://vybase.in).
 
-— Hamza Ali · Founder & CEO, Zyvraon Terminals Pvt Ltd
+— Hamza Ali · Founder & CEO, Vybase Platforms

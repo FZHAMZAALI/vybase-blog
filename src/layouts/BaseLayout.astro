@@ -3,7 +3,7 @@ import '../styles/global.css';
 import { getCollection } from 'astro:content';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { slugFromId, sortByDateDesc } from '../lib/content';
+import { articlePath, sortByDateDesc } from '../lib/content';
 
 interface Props {
   title: string;
@@ -12,6 +12,9 @@ interface Props {
   ogType?: 'website' | 'article';
   publishedTime?: string;
   ogImage?: string;
+  ogImageAlt?: string;
+  modifiedTime?: string;
+  section?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
@@ -22,6 +25,9 @@ const {
   ogType = 'website',
   publishedTime,
   ogImage: ogImagePath = '/og.png',
+  ogImageAlt = 'Vybase Blog',
+  modifiedTime,
+  section,
   jsonLd,
 } = Astro.props;
 
@@ -32,12 +38,15 @@ const ogImage = new URL(ogImagePath, Astro.site);
 const organization = {
   '@type': 'Organization',
   '@id': 'https://vybase.in/#organization',
-  name: 'Zyvraon Terminals Pvt Ltd',
-  legalName: 'Zyvraon Terminals Pvt Ltd',
-  url: 'https://vybase.in',
+  name: 'Vybase Platforms',
+  alternateName: ['Vybase', 'Zyvraon', 'Zyvraon Terminals'],
+  url: 'https://vybase.in/',
+  description: 'Vybase Platforms makes Vybase, the backend and hosting for apps built with AI. It was called Zyvraon Terminals until 31 December 2026.',
   logo: {
     '@type': 'ImageObject',
-    url: 'https://blog.vybase.in/favicon.svg',
+    url: 'https://blog.vybase.in/icon-512.png',
+    width: 512,
+    height: 512,
   },
   email: 'support@vybase.in',
   brand: { '@type': 'Brand', name: 'Vybase' },
@@ -45,7 +54,8 @@ const organization = {
     '@type': 'Person',
     name: 'Hamza Ali',
     jobTitle: 'Founder & CEO',
-    url: 'https://blog.vybase.in/founder',
+    '@id': 'https://vybase.in/#fzhamzaali',
+    url: 'https://blog.vybase.in/founder/',
   },
   sameAs: [
     'https://vybase.in',
@@ -57,7 +67,6 @@ const organization = {
     'https://medium.com/@vybase.in',
     'https://peerlist.io/vybase',
     'https://www.instagram.com/vybase.in',
-    'https://www.instagram.com/zyvraon',
     'https://www.instagram.com/fzhamzaali',
   ],
 };
@@ -90,7 +99,7 @@ if (!extraJsonLd.some((entry) => entry['@type'] === 'Blog')) {
     blog.blogPost = articles.map((article) => ({
       '@type': 'BlogPosting',
       headline: article.data.title,
-      url: new URL(`/articles/${slugFromId(article.id)}`, Astro.site).href,
+      url: new URL(articlePath(article.id), Astro.site).href,
       datePublished: article.data.pubDate.toISOString(),
     }));
   }
@@ -106,11 +115,15 @@ const serialize = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u00
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light only" />
-    <meta name="theme-color" content="#fcfcfa" />
+    <meta name="theme-color" content="#fff6e9" />
     <title>{pageTitle}</title>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical.href} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="icon" href="/icon-512.png" type="image/png" sizes="512x512" />
+    <link rel="apple-touch-icon" href="/icon-512.png" />
+    <link rel="alternate" type="text/plain" title="For AI tools" href="/llms-full.txt" />
     <link rel="alternate" type="application/rss+xml" title="Vybase Blog" href={new URL('/rss.xml', Astro.site)} />
     <link
       rel="alternate"
@@ -126,7 +139,13 @@ const serialize = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u00
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical.href} />
     <meta property="og:image" content={ogImage.href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
     {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+    {section && <meta property="article:section" content={section} />}
+    {ogType === 'article' && <meta property="article:author" content="https://blog.vybase.in/founder/" />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />

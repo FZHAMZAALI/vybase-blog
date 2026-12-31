@@ -2,7 +2,7 @@
 
 Official Vybase newsroom, engineering blog, and product changelog for [blog.vybase.in](https://blog.vybase.in).
 
-Vybase is the AI-native backend platform from Zyvraon Terminals Pvt Ltd: Postgres, Auth, Storage, and a Remote MCP server at [https://api.vybase.in/mcp](https://api.vybase.in/mcp).
+Vybase is the AI-native backend platform from Vybase Platforms: Postgres, Auth, Storage, and a Remote MCP server at [https://api.vybase.in/mcp](https://api.vybase.in/mcp).
 
 ## Local development
 
@@ -30,7 +30,7 @@ description: One or two sentences for cards, SEO, and RSS.
 pubDate: 2026-12-24
 category: Engineering
 author: Hamza Ali
-authorRole: Founder & CEO at Zyvraon Terminals Pvt Ltd
+authorRole: Founder & CEO at Vybase Platforms
 featured: false
 ---
 
@@ -40,6 +40,16 @@ Write the article in Markdown or MDX.
 Allowed categories: `Launch`, `News`, `Feature`, `Engineering`, `Guides`.
 
 The article is published at `/articles/my-new-post`. Optional fields: `updatedDate`, `cover`, `coverAlt`, `draft`.
+
+### Before it goes live
+
+- `points`: the article in three or four sentences. Search and AI answers quote them, so each one is a whole, true statement.
+- `faq`: questions people really ask, each with a short answer. They stand at the end and are marked up for search.
+- `npm run covers` draws the picture (add a drawing for the article to `scripts/covers.mjs`) and the card with the title.
+- Only what is live, with the numbers of today's price list. Never "Pvt Ltd", and never which providers run Vybase.
+- Then the same text goes to DEV, Hashnode and Medium, with the address here as the canonical one.
+
+`llms.txt`, `llms-full.txt`, both sitemaps and the RSS feeds are made from the articles by the build.
 
 ## Add a changelog entry
 
@@ -66,7 +76,7 @@ usage: |
 
 Allowed change types: `New`, `Improved`, `Beta`, `Breaking`, `Security`.
 
-Allowed product areas: `Database`, `Auth`, `Storage`, `MCP`, `CLI`, `SDKs`, `Console`.
+Allowed product areas: `Database`, `Auth`, `Storage`, `MCP`, `CLI`, `SDKs`, `Console`, `Payments`, `Hosting`.
 
 ## Deploy to Cloudflare Pages
 

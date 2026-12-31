@@ -1,8 +1,9 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
 import CtaBanner from '../../components/CtaBanner.astro';
-import { formatDate, isoDate, readingTime, slugFromId, sortByDateDesc } from '../../lib/content';
+import { articlePath, artPath, formatDate, isoDate, readingTime, ROLE, slugFromId, sortByDateDesc } from '../../lib/content';
 
 export async function getStaticPaths() {
   const articles = await getCollection('articles', ({ data }) => !data.draft);
@@ -18,13 +19,15 @@ const slug = slugFromId(article.id);
 const canonicalPath = `/articles/${slug}/`;
 const canonical = new URL(canonicalPath, Astro.site).href;
 const isFounder = article.data.author === 'Hamza Ali';
-const authorRole = isFounder ? 'Founder & CEO, Zyvraon Terminals Pvt Ltd' : article.data.authorRole;
-const portrait = '/images/hamza-ali-fzhamzaali-founder-zyvraon-vybase.jpg';
+const authorRole = isFounder ? ROLE : article.data.authorRole;
+const portrait = '/images/hamza-ali.webp';
 const toc = headings.filter((heading) => heading.depth === 2);
-const image = new URL(article.data.cover ?? '/og.png', Astro.site).href;
-const related = sortByDateDesc(
+const image = new URL(`/images/articles/${slug}-cover.png`, Astro.site).href;
+const others = sortByDateDesc(
   await getCollection('articles', ({ data, id }) => !data.draft && id !== article.id),
-).slice(0, 2);
+);
+const related = [...others.filter((x) => x.data.category === article.data.category), ...others.filter((x) => x.data.category !== article.data.category)].slice(0, 3);
+const words = (article.body ?? '').split(/\s+/).length;
 
 const jsonLd = [
   {
@@ -34,7 +37,10 @@ const jsonLd = [
     description: article.data.description,
     datePublished: isoDate(article.data.pubDate),
     dateModified: isoDate(article.data.updatedDate ?? article.data.pubDate),
-    image: [image],
+    image: { '@type': 'ImageObject', url: image, width: 1200, height: 630 },
+    wordCount: words,
+    ...(article.data.points.length ? { abstract: article.data.points.join(' ') } : {}),
+    speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.in-short'] },
     articleSection: article.data.category,
     inLanguage: 'en-IN',
     author: {
@@ -42,14 +48,15 @@ const jsonLd = [
       name: article.data.author,
       jobTitle: isFounder ? 'Founder & CEO' : article.data.authorRole,
       ...(isFounder ? {
-        url: 'https://blog.vybase.in/founder',
-        worksFor: { '@type': 'Organization', name: 'Zyvraon Terminals Pvt Ltd', url: 'https://vybase.in' },
+        '@id': 'https://vybase.in/#fzhamzaali',
+        url: 'https://blog.vybase.in/founder/',
+        worksFor: { '@type': 'Organization', name: 'Vybase Platforms', url: 'https://vybase.in' },
       } : {}),
     },
     publisher: {
       '@type': 'Organization',
       '@id': 'https://vybase.in/#organization',
-      name: 'Zyvraon Terminals Pvt Ltd',
+      name: 'Vybase Platforms',
       url: 'https://vybase.in',
       logo: { '@type': 'ImageObject', url: 'https://blog.vybase.in/favicon.svg' },
     },
@@ -62,10 +69,15 @@ const jsonLd = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Blog', item: 'https://blog.vybase.in/' },
-      { '@type': 'ListItem', position: 2, name: 'Articles', item: 'https://blog.vybase.in/articles' },
+      { '@type': 'ListItem', position: 2, name: 'Articles', item: 'https://blog.vybase.in/articles/' },
       { '@type': 'ListItem', position: 3, name: article.data.title, item: canonical },
     ],
   },
+  ...(article.data.faq.length ? [{
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: article.data.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  }] : []),
 ];
 const xShare = `https://twitter.com/intent/tweet?url=${encodeURIComponent(canonical)}&text=${encodeURIComponent(article.data.title)}`;
 const linkedInShare = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(canonical)}`;
@@ -77,14 +89,17 @@ const linkedInShare = `https://www.linkedin.com/sharing/share-offsite/?url=${enc
   canonicalPath={canonicalPath}
   ogType="article"
   publishedTime={isoDate(article.data.pubDate)}
-  ogImage={article.data.cover ?? '/og.png'}
+  ogImage={`/images/articles/${slug}-cover.png`}
+  ogImageAlt={article.data.title}
+  modifiedTime={isoDate(article.data.updatedDate ?? article.data.pubDate)}
+  section={article.data.category}
   jsonLd={jsonLd}
 >
   <article class="reading">
-    <a class="back-link" href="/articles"><span aria-hidden="true">←</span> Back to all articles</a>
+    <a class="back-link" href="/articles/"><span aria-hidden="true">←</span> All articles</a>
     <header class="article-header">
       <div class="badge-row">
-        <a class="badge" href={`/articles?category=${article.data.category}`}>{article.data.category}</a>
+        <a class="badge" href={`/articles/?category=${article.data.category}`}>{article.data.category}</a>
       </div>
       <h1>{article.data.title}</h1>
       <p class="lede">{article.data.description}</p>
@@ -95,7 +110,7 @@ const linkedInShare = `https://www.linkedin.com/sharing/share-offsite/?url=${enc
           <span class="avatar" aria-hidden="true">{article.data.author.split(' ').map(n => n[0]).slice(0, 2).join('')}</span>
         )}
         <div class="byline-copy">
-          <p><strong>{isFounder ? <a href="/founder">{article.data.author}</a> : article.data.author}</strong><span> · {authorRole}</span></p>
+          <p><strong>{isFounder ? <a href="/founder/">{article.data.author}</a> : article.data.author}</strong><span> · {authorRole}</span></p>
           <div class="meta">
             <time datetime={isoDate(article.data.pubDate)}>{formatDate(article.data.pubDate)}</time>
             <span aria-hidden="true">·</span>
@@ -109,28 +124,29 @@ const linkedInShare = `https://www.linkedin.com/sharing/share-offsite/?url=${enc
           </div>
         </div>
       </div>
-      {article.data.cover && article.data.cover !== portrait && (
-        <figure class="cover">
-          <img src={article.data.cover} alt={article.data.coverAlt ?? article.data.title} />
-        </figure>
-      )}
+      <figure class="cover"><img src={artPath(article.id)} alt="" width="1200" height="675" fetchpriority="high" /></figure>
     </header>
 
+    <div class="article-cols">
     {toc.length > 1 && (
       <nav class="toc" aria-label="In this article">
         <p>In this article</p>
-        <ol>
-          {toc.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}
-        </ol>
+        <ol>{toc.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}{article.data.faq.length > 0 && <li><a href="#questions">Questions</a></li>}</ol>
       </nav>
     )}
-
+    <div class="article-main">
+    {article.data.points.length > 0 && (
+      <section class="in-short" aria-labelledby="in-short"><h2 id="in-short">In short</h2><ul>{article.data.points.map((x) => <li>{x}</li>)}</ul></section>
+    )}
     <div class="prose">
       <Content />
     </div>
+    {article.data.faq.length > 0 && (
+      <section class="faq" aria-labelledby="questions"><h2 id="questions">Questions</h2>{article.data.faq.map((f) => <div><h3>{f.q}</h3><p>{f.a}</p></div>)}</section>
+    )}
 
     <div class="article-actions">
-      <a class="back-link" href="/articles"><span aria-hidden="true">←</span> Back to all articles</a>
+      <a class="back-link" href="/articles/"><span aria-hidden="true">←</span> All articles</a>
       <div class="share-links">
         <span>Share</span>
         <a href={xShare} target="_blank" rel="noopener noreferrer">X</a>
@@ -144,19 +160,15 @@ const linkedInShare = `https://www.linkedin.com/sharing/share-offsite/?url=${enc
       {isFounder && <img class="avatar avatar-large" src={portrait} alt="Hamza Ali" width="64" height="64" loading="lazy" />}
       <div>
         <p class="eyebrow">Written by</p>
-        <strong>{isFounder ? <a href="/founder">Hamza Ali</a> : article.data.author}</strong>
+        <strong>{isFounder ? <a href="/founder/">Hamza Ali</a> : article.data.author}</strong>
         <p>{authorRole}</p>
         {isFounder && <p class="author-location">Gorakhpur, India · @fzhamzaali</p>}
       </div>
     </aside>
 
-    {related.length > 0 && (
-      <nav class="related" aria-label="More articles">
-        <h2>Continue reading</h2>
-        <ul>{related.map((entry) => <li><a href={`/articles/${slugFromId(entry.id)}`}>{entry.data.title} →</a></li>)}</ul>
-      </nav>
-    )}
-
+    </div>
+    </div>
+    <section class="related" aria-labelledby="more"><h2 id="more">Read next</h2><div class="grid">{related.map((x) => <ArticleCard id={x.id} title={x.data.title} description={x.data.description} category={x.data.category} pubDate={x.data.pubDate} body={x.body} />)}</div></section>
     <CtaBanner />
   </article>
 </BaseLayout>

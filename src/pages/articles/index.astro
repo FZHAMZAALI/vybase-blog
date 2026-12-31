@@ -10,14 +10,13 @@ const articles = sortByDateDesc(
 ---
 
 <BaseLayout
-  title="Articles"
-  description="Vybase articles, launches, engineering notes, and news."
-  canonicalPath="/articles"
+  title="All articles about building with Vybase"
+  description="Guides, launches and engineering notes from the people who build Vybase: sign-in, databases, hosting, email, forms, AI tools and Android apps."
+  canonicalPath="/articles/"
 >
-  <section class="hero wrap">
-    <p class="eyebrow">Articles</p>
-    <h1 class="page-title">Articles & News</h1>
-    <p class="lede">Launches, product notes, engineering write-ups, and guides from the Vybase team.</p>
+  <section class="hero land">
+    <div class="wrap"><h1 class="page-title">All articles</h1>
+    <p class="lede">Guides, launches and engineering notes, newest first.</p></div>
   </section>
 
   <section class="wrap" style="padding-bottom: 4rem;">
@@ -37,12 +36,8 @@ const articles = sortByDateDesc(
           title={article.data.title}
           description={article.data.description}
           category={article.data.category}
-          author={article.data.author}
-          authorRole={article.data.authorRole}
           pubDate={article.data.pubDate}
           body={article.body}
-          cover={article.data.cover}
-          coverAlt={article.data.coverAlt}
         />
       ))}
     </div>
