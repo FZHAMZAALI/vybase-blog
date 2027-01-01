@@ -8,7 +8,7 @@ authorRole: "Founder & CEO, Vybase Platforms"
 featured: false
 cover: /images/articles/vybase-mail-push-remote-config-and-calls-cover.png
 coverAlt: "Email, push, calls, and growth — Vybase"
-updatedDate: 2026-12-31
+updatedDate: 2027-01-01
 points:
   - "Every plan includes 5,000 emails from your app a month."
   - "Web push needs no separate project, and reaches Android apps built with Vybase."
@@ -34,7 +34,11 @@ Logs -----------> search across all of the above when something fails
 
 ## Transactional email
 
-Use transactional email for messages your application sends automatically: welcome emails, receipts, invitations, and alerts. Send only from a trusted server or a Vybase Function, because sending requires the secret key.
+Use transactional email for messages your application sends automatically: welcome emails, receipts, invitations, and alerts. Send only from a trusted server or a Vybase Function, because sending requires the secret key. On your own server, install the SDK first:
+
+```bash
+npm install https://docs.vybase.in/downloads/vybase-js.tgz
+```
 
 ```js
 import { createClient } from "@vybase/js";

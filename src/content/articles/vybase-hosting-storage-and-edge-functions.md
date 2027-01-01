@@ -8,7 +8,7 @@ authorRole: "Founder & CEO, Vybase Platforms"
 featured: false
 cover: /images/articles/vybase-hosting-storage-and-edge-functions-cover.png
 coverAlt: "Hosting, storage, and functions — Vybase"
-updatedDate: 2026-12-31
+updatedDate: 2027-01-01
 points:
   - "One project has hosting, file storage, functions and background queues, so a release needs no second provider."
   - "Hosting covers static sites and server-rendered ones such as Next.js, Nuxt, SvelteKit, Astro and Remix. Python, Go and Docker aren't supported."
@@ -29,7 +29,14 @@ Customer browser
 
 ## Deploy a website
 
-Build your frontend and deploy it with the CLI:
+Install the CLI in your project and sign in once. It needs Node.js 22 or later:
+
+```bash
+npm install -D https://docs.vybase.in/downloads/vybase-cli.tgz
+npx vybase login
+```
+
+Then build your frontend and deploy it:
 
 ```bash
 npm run build
@@ -92,6 +99,12 @@ Vybase Storage keeps uploaded files in object storage. Your application talks to
 
 Use a **public bucket** for product photos and other assets anyone may view. Use a **private bucket** for invoices, identity documents, and user uploads. By default, signed-in users can upload only inside their own `<user_id>/` folder.
 
+Install the JavaScript SDK in the app:
+
+```bash
+npm install https://docs.vybase.in/downloads/vybase-js.tgz
+```
+
 ```js
 import { createClient } from "@vybase/js";
 
@@ -134,7 +147,7 @@ const { data, error } = await zyv.storage
 
 If the connection drops, uploading the same file again can resume; unfinished uploads are kept for 24 hours. Downloads support range requests, so browsers can seek through video.
 
-For backups or existing tooling, create S3 access keys under Console → Storage → S3 access keys. The endpoint is `https://api.vybase.in/storage/v1/s3`, using region `auto` and path-style addressing. An S3 key has full access to the project's buckets, so keep it on a server.
+For backups or existing tooling, create S3 access keys under Console → Storage → Place and keys. The endpoint is `https://api.vybase.in/storage/v1/s3`, using region `auto` and path-style addressing. An S3 key has full access to the project's buckets, so keep it on a server.
 
 | Storage limit | Free | Launch | Pro | Studio |
 | --- | ---: | ---: | ---: | ---: |
@@ -143,6 +156,8 @@ For backups or existing tooling, create S3 access keys under Console → Storage
 ## Write server functions
 
 Vybase Functions run TypeScript or JavaScript in sandboxed workers. They sit behind the CDN, but the function code itself runs on Vybase's server in Mumbai, close to the database. They are not executed in every CDN location worldwide.
+
+With the CLI from the first section, create a function, try it on your machine, and deploy it:
 
 ```bash
 npx vybase functions new hello

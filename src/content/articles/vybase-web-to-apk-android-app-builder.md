@@ -8,7 +8,7 @@ authorRole: "Founder & CEO, Vybase Platforms"
 featured: false
 cover: /images/articles/vybase-web-to-apk-android-app-builder-cover.png
 coverAlt: "From web app to Android APK — Vybase"
-updatedDate: 2026-12-31
+updatedDate: 2027-01-01
 points:
   - "Any website that is live on Vybase can become a signed Android app, without Android Studio."
   - "You get an APK to install and share, and an AAB for Google Play."
@@ -38,6 +38,15 @@ The site must be deployed on Vybase Hosting. If your web app is currently hosted
 ## 1. Prepare and deploy the web app
 
 Test the site at phone widths before building. Pay attention to navigation, the Android back button, file inputs, and sign-in redirects.
+
+Install the CLI in your project and sign in once. It needs Node.js 22 or later:
+
+```bash
+npm install -D https://docs.vybase.in/downloads/vybase-cli.tgz
+npx vybase login
+```
+
+Then build and deploy:
 
 ```bash
 npm run build
@@ -114,7 +123,13 @@ Build a new version when you change native packaging details such as the app nam
 
 ## Add notifications
 
-Android apps built by Vybase support Vybase web push notifications. Ask for permission from a user action in your web app:
+Android apps built by Vybase support Vybase web push notifications. Install the JavaScript SDK in your web app:
+
+```bash
+npm install https://docs.vybase.in/downloads/vybase-js.tgz
+```
+
+Then ask for permission from a user action:
 
 ```js
 import { createClient } from "@vybase/js";
