@@ -6,10 +6,10 @@ category: Launch
 author: Hamza Ali
 authorRole: Founder & CEO at Vybase Platforms
 featured: false
-updatedDate: 2026-12-31
+updatedDate: 2027-01-01
 points:
   - "Vybase is a backend and hosting platform for people who build apps with AI: database, sign-in, files, functions and hosting in one project."
-  - "Claude, ChatGPT and Cursor can work on it through a remote MCP server with more than 40 tools."
+  - "Claude, ChatGPT and Cursor can work on it through a remote MCP server with more than 50 tools."
   - "The Free plan has 10 projects, 5 GB of files and a 1 GB database, and projects are never paused. Paid plans start at ₹299 a month."
 ---
 
@@ -31,9 +31,15 @@ Vybase is the missing half of that workflow. You can start in the [Console](http
 
 **Storage.** Buckets hold files and images, with public and private access and URL-based image resizing.
 
-**Remote MCP.** The connector at `https://api.vybase.in/mcp` exposes 40+ tools so an AI client can create a project, turn on sign-in, manage collections, and deploy a site after you approve access.
+**Remote MCP.** The connector at `https://api.vybase.in/mcp` exposes more than 50 tools, so an AI client can create a project, turn on sign-in, manage collections, and deploy a site after you approve access.
 
 Official client libraries live on GitHub: [`vybase-js`](https://github.com/vybase/vybase-js), [`vybase-python`](https://github.com/vybase/vybase-python), [`vybase-flutter`](https://github.com/vybase/vybase-flutter), and the [`cli`](https://github.com/vybase/cli).
+
+Install the JavaScript library and open the ready-made login page:
+
+```bash
+npm install https://docs.vybase.in/downloads/vybase-js.tgz
+```
 
 ```js
 import { createClient } from "@vybase/js";

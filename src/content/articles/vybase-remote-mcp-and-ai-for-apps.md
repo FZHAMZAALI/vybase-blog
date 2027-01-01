@@ -8,10 +8,10 @@ authorRole: "Founder & CEO, Vybase Platforms"
 featured: false
 cover: /images/articles/vybase-remote-mcp-and-ai-for-apps-cover.png
 coverAlt: "Remote MCP and AI for apps — Vybase"
-updatedDate: 2026-12-31
+updatedDate: 2027-01-01
 points:
   - "Connect Claude, ChatGPT or Cursor with one address: https://api.vybase.in/mcp. No secret key is pasted into the AI."
-  - "The assistant can create projects, set up sign-in, manage data and deploy, with more than 40 tools."
+  - "The assistant can create projects, set up sign-in, manage data and deploy, with more than 50 tools."
   - "AI for Apps is something else: it lets your app's users talk to a model without seeing your key."
 ---
 
@@ -50,13 +50,11 @@ It uses Streamable HTTP and OAuth 2.1 with PKCE. You approve access in the Vybas
 
 **ChatGPT:** open Settings → Apps & Connectors and create a connector with the same endpoint. The exact menu name can vary by ChatGPT plan and workspace settings.
 
-For clients that only launch local MCP processes, use the local bridge `npx -y vybase mcp`.
-
 ![Overview: Cursor, Claude, ChatGPT; Remote MCP; Vybase project; AI for Apps](https://blog.vybase.in/images/articles/vybase-remote-mcp-and-ai-for-apps-overview.png)
 
 ## What the assistant can do
 
-The MCP server exposes more than 40 tools. These are some of the groups:
+The MCP server exposes more than 50 tools. These are some of the groups:
 
 | Area | Example tools |
 | --- | --- |
@@ -86,7 +84,7 @@ migration for a reading_lists table, keep the table server-only until
 rules are defined, and report the migration you applied.
 ```
 
-Branches are available on paid Vybase plans. On Free, use a separate test project or the local development environment.
+Branches are available on paid Vybase plans. On Free, use a separate test project.
 
 ## Control access and undo changes
 
@@ -106,7 +104,7 @@ Vybase tools ---> database, auth, storage, hosting, functions
         +----> activity record ---> undo supported changes (24 hours)
 ```
 
-Changes made through the connector are recorded, and supported changes can be undone for 24 hours with `list_recent_ai_actions` and `undo_action`. Undo is not a substitute for backups: keep independent backups before destructive migrations. Revoke the connection from Access tokens when you no longer use a client.
+Changes made through the connector are recorded, and supported changes can be undone for 24 hours with `list_recent_ai_actions` and `undo_action`. Undo is not a substitute for backups: keep independent backups before destructive migrations. When you no longer use a client, remove it under Account → AI apps, or revoke its token under Account → Access tokens.
 
 Treat content returned from your database as untrusted input to the model. A user-submitted record could contain text that tries to instruct the assistant. Review proposed changes, especially rule changes, deletions, and production deployments.
 
@@ -124,7 +122,11 @@ Configuration includes:
 4. A maximum answer length and a system prompt sent with every request.
 5. Whether guest users may use AI.
 
-Then call it from the client:
+Then install the JavaScript SDK and call it from the client:
+
+```bash
+npm install https://docs.vybase.in/downloads/vybase-js.tgz
+```
 
 ```js
 import { createClient } from "@vybase/js";

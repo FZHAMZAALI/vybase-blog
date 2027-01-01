@@ -78,16 +78,16 @@ Allowed change types: `New`, `Improved`, `Beta`, `Breaking`, `Security`.
 
 Allowed product areas: `Database`, `Auth`, `Storage`, `MCP`, `CLI`, `SDKs`, `Console`, `Payments`, `Hosting`.
 
-## Deploy to Cloudflare Pages
+## Deploy
 
-1. Connect this repository to Cloudflare Pages.
+1. Connect this repository to the static host.
 2. Set the production domain to `blog.vybase.in`.
 3. Use these build settings:
    - Framework preset: Astro
    - Build command: `npm run build`
    - Build output directory: `dist`
    - Node.js version: `22` or later
-4. Deploy. Pages will serve the static files from `dist/`, including `/rss.xml`, `/changelog/rss.xml`, `/sitemap-index.xml`, `/robots.txt`, and `/llms.txt`.
+4. Deploy. The host serves the static files from `dist/`, including `/rss.xml`, `/changelog/rss.xml`, `/sitemap-index.xml`, `/robots.txt`, and `/llms.txt`.
 
 ## Feeds and crawlers
 

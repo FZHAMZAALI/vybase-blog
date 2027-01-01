@@ -8,16 +8,16 @@ authorRole: "Founder & CEO, Vybase Platforms"
 featured: true
 cover: /images/articles/vybase-vs-firebase-supabase-neon-cover.png
 coverAlt: "Choosing a backend in 2026 — Vybase"
-updatedDate: 2026-12-31
+updatedDate: 2027-01-01
 points:
-  - "Choose Vybase if you want WhatsApp codes, prices in rupees, email and Android builds in one place."
+  - "Choose Vybase if you want prices in rupees, hosting, email and Android builds in one place."
   - "Choose Firebase for its mature mobile tools, Supabase for deep Postgres control, Neon for a serverless Postgres alone, Appwrite if you want to host it yourself."
-  - "Prices were read on the providers' own pages on 27 December 2026, and Vybase's own limits again on 31 December."
+  - "Prices were read on the providers' own pages on 27 December 2026, and Vybase's own limits again on 1 January 2027."
 ---
 
 *Disclosure: I founded Vybase, which is made by Vybase Platforms. This comparison uses each provider's public pricing and documentation as checked on 27 December 2026. Prices change, so follow the linked sources before committing a production budget.*
 
-Picking a backend usually starts with the database and ends with a list of extra vendors: somewhere to host the frontend, an email service, a form handler, an SMS provider, and a way to ship an Android app. This article compares five platforms on both the headline price and that wider list.
+Picking a backend usually starts with the database and ends with a list of extra vendors: somewhere to host the frontend, an email service, a form handler, and a way to ship an Android app. This article compares five platforms on both the headline price and that wider list.
 
 ## The short answer
 
@@ -35,7 +35,7 @@ Vybase prices are in Indian rupees. The other providers publish US dollar prices
 
 | Platform | Free plan | Paid plans | How paid usage is billed |
 | --- | --- | --- | --- |
-| [Vybase](https://vybase.in/pricing/) | ₹0; 10 projects | Launch ₹299/month, Pro ₹499/month, Studio ₹1,999/month | Fixed monthly subscription; annual billing is ten months' price. Optional prepaid extras for messages, calls, and capacity |
+| [Vybase](https://vybase.in/pricing/) | ₹0; 10 projects | Launch ₹299/month, Pro ₹499/month, Studio ₹1,999/month | Fixed monthly subscription; annual billing is ten months' price. Optional prepaid extras for emails, calls, and capacity |
 | [Firebase](https://firebase.google.com/pricing) | Spark, no cost | Blaze, pay as you go | Usage beyond included quotas |
 | [Supabase](https://supabase.com/pricing) | $0; 2 active projects | Pro from $25/month; Team from $599/month | Subscription plus compute and usage; additional projects from $10/month |
 | [Neon](https://neon.com/pricing) | $0; 100 projects | Launch and Scale, no monthly minimum | Launch $0.106/CU-hour, Scale $0.222/CU-hour; storage $0.35/GB-month |
@@ -64,7 +64,7 @@ These meters are not identical. Firestore counts reads, writes, and deletes sepa
 
 | Free allowance | Vybase | Firebase Spark | Supabase Free | Neon Free | Appwrite Free |
 | --- | --- | --- | --- | --- | --- |
-| Database | 1 GB documents + 512 MB SQL | Firestore 1 GiB | 500 MB database | 1 GB/project, 20 GB/account | 500K reads and 250K writes/month |
+| Database | 1 GB, documents and SQL together | Firestore 1 GiB | 500 MB database | 1 GB/project, 20 GB/account | 500K reads and 250K writes/month |
 | Database usage | 3,000,000 document requests/month | 50K reads, 20K writes, 20K deletes/day | Unlimited API requests | 100 CU-hours/project | Shared across projects |
 | File storage | 5 GB | Cloud Storage requires Blaze | 1 GB | 5 GB/project | 2 GB |
 | Projects | 10 | Not listed on pricing page | 2 active | 100 | 2 |
@@ -85,15 +85,15 @@ Firebase's Firestore free quota suits a read-heavy mobile app that stays within 
 
 The practical risk is a demo, a client preview, or a low-traffic internal tool. If nobody opens it for a week, a Supabase or Appwrite free project can be paused exactly when someone clicks the link. Neon behaves differently: waking from scale-to-zero is automatic, but the first query after idle pays for a cold start.
 
-Vybase sends warnings at 80% and 100% of major limits. Messaging and calls can continue beyond included allowances only through prepaid packs or wallet credit.
+Vybase sends warnings at 80% and 100% of major limits. Emails and calls can continue beyond included allowances only through prepaid packs or wallet credit.
 
 ## Feature comparison
 
 | Capability | Vybase | Firebase | Supabase | Neon | Appwrite |
 | --- | --- | --- | --- | --- | --- |
 | Primary data model | Postgres SQL plus JSON document collections stored in Postgres | Firestore and Realtime Database; SQL Connect for Postgres | Postgres | Postgres | TablesDB; DocumentsDB, VectorsDB, PostgreSQL, and MySQL on paid plans |
-| Authentication | Email, social login, email/SMS/WhatsApp OTP, passkeys, guests | Firebase Authentication | Supabase Auth | Managed Better Auth | Appwrite Auth |
-| Realtime | Document updates, broadcast, presence | Firestore and Realtime Database listeners | Supabase Realtime | Realtime in beta | Appwrite Realtime |
+| Authentication | Email and password, email codes, social login, passkeys, guests | Firebase Authentication | Supabase Auth | Managed Better Auth | Appwrite Auth |
+| Realtime | Document and SQL table updates, broadcast, presence | Firestore and Realtime Database listeners | Supabase Realtime | Realtime in beta | Appwrite Realtime |
 | Object storage | Buckets with an S3-compatible API | Cloud Storage for Firebase | Supabase Storage | Object storage | Appwrite Storage |
 | Website hosting | Static and server-rendered sites, GitHub builds, previews | Firebase Hosting and App Hosting | Use a separate frontend host | Use a separate frontend host | Appwrite Sites |
 | Server functions | Sandboxed TypeScript/JavaScript, cron, triggers, queues, workflows | Cloud Functions | Edge Functions, queues, cron | Functions | Functions |
@@ -104,9 +104,13 @@ Vybase sends warnings at 80% and 100% of major limits. Messaging and calls can c
 
 MCP is not unique to Vybase: Supabase, for example, runs a remote MCP server that lets coding agents query Postgres and manage branches. The difference is the scope of what one Vybase connection can operate, including deploying a site, configuring sign-in, and starting an Android build.
 
-## Authentication: Google, WhatsApp, and SMS
+## Authentication: Google sign-in
 
-Vybase provides a shared Google OAuth app, so you can enable Google sign-in without creating a Google Cloud project. The consent screen shows "Vybase" until you add your own Google credentials. Before the app completes Vybase's background review, the shared setup allows 100 Google users and 20 SMS/WhatsApp codes per day.
+Vybase provides a shared Google OAuth app, so you can enable Google sign-in without creating a Google Cloud project. The consent screen shows "Vybase" until you add your own Google credentials. Before the app completes Vybase's background review, the shared setup allows 100 Google users.
+
+```bash
+npm install https://docs.vybase.in/downloads/vybase-js.tgz
+```
 
 ```js
 import { createClient } from "@vybase/js";
@@ -117,24 +121,17 @@ await zyv.auth.signInWithOAuth({
   provider: "google",
   redirectTo: "https://example.com/welcome",
 });
-
-// Or send a phone code. Use channel: "sms" for SMS.
-const phone = "+919876543210";
-await zyv.auth.signInWithOtp({ phone, channel: "whatsapp" });
-await zyv.auth.verifyOtp({ phone, code: "123456" });
 ```
 
 | Sign-in setup | Vybase | Firebase | Supabase |
 | --- | --- | --- | --- |
 | Google on the web | Enable the shared provider, or add your own OAuth client | Enable Google in the Firebase console; no separate OAuth client needed for the basic web flow | Create a Google Cloud OAuth client and add its client ID and secret |
-| SMS OTP | Built in; 10 SMS/month on Free, 300/month on paid plans | Billed per SMS; the pricing page lists phone auth as unavailable on Spark | Requires an SMS provider account such as Twilio, MessageBird, or Vonage |
-| WhatsApp OTP | Built in; 10 WhatsApp codes/month on Free, 600/month on paid plans | The web phone sign-in guide documents SMS verification | Supported through Twilio or Twilio Verify |
 
-Firebase is as easy as Vybase for basic Google sign-in. The bigger difference is phone login. Google's Identity Platform pricing lists India at $0.07 per SMS. Vybase charges ₹0.40 per SMS and ₹0.20 per WhatsApp code from the prepaid wallet after included allowances and packs. Twilio Verify, which Supabase can use, charges $0.05 per successful verification plus channel fees. More detail is in the [Vybase authentication guide](https://blog.vybase.in/articles/vybase-authentication-and-security/).
+Firebase is as easy as Vybase for basic Google sign-in. Supabase asks for your own Google client from the start. More detail is in the [Vybase authentication guide](https://blog.vybase.in/articles/vybase-authentication-and-security/).
 
 ## Email, storage, and Android builds
 
-**Transactional email and Vybase Mail.** Every Vybase plan includes 5,000 transactional emails per month, sent from a server or function with a secret key. You can use the shared sender or verify your own domain. Vybase Mail is separate: it gives people real inboxes. A verified account can create two free mailboxes at inbox.vybase.in, each 100 MB, and use custom-domain mailboxes according to the plan. With Firebase or Supabase, application email beyond authentication and team inboxes generally requires additional services. Read more in [Vybase Mail, Push, Remote Config, and Calls](https://blog.vybase.in/articles/vybase-mail-push-remote-config-and-calls/).
+**Transactional email and Vybase Mail.** Every Vybase plan includes 5,000 transactional emails per month, sent from a server or function with a secret key. You can use the shared sender or verify your own domain. Vybase Mail is separate: it gives people real inboxes. A verified account can create two free mailboxes at inbox.vybase.in, which share 15 GB with Vybase Drive and Photos, and use custom-domain mailboxes according to the plan. With Firebase or Supabase, application email beyond authentication and team inboxes generally requires additional services. Read more in [Vybase Mail, Push, Remote Config, and Calls](https://blog.vybase.in/articles/vybase-mail-push-remote-config-and-calls/).
 
 **Object storage.** Vybase stores uploaded files in public or private buckets. The Free plan includes 5 GB. Buckets support per-user folders, signed links, image resizing, resumable uploads for files up to 5 GB, and an S3-compatible API. Firebase Cloud Storage requires the Blaze plan. Supabase Free includes 1 GB, Appwrite Free 2 GB, and Neon Free 5 GB per project. See [Vybase Hosting, Storage, Functions, and Queues](https://blog.vybase.in/articles/vybase-hosting-storage-and-edge-functions/).
 
@@ -166,7 +163,7 @@ Run this from the networks your users use, and repeat it against an authenticate
 
 ## Which platform for which project
 
-**A local delivery or booking app in India.** Consider Vybase if you want WhatsApp or SMS login, location queries, file uploads, hosting, and an Android package under one account. Firebase is also a strong choice if the app is native mobile and needs Crashlytics.
+**A local delivery or booking app in India.** Consider Vybase if you want sign-in, location queries, file uploads, hosting, and an Android package under one account. Firebase is also a strong choice if the app is native mobile and needs Crashlytics.
 
 **A SaaS product with complex relational queries.** Supabase is a good fit when you want direct control over Postgres features and row-level security. Vybase also offers a Postgres database per project, with table rules enforced by the API.
 
@@ -198,9 +195,11 @@ If those constraints matter more than integration and price, choose the platform
 
 ## Migrating or testing the comparison
 
-You can import users from Firebase or Supabase while keeping their user IDs and existing passwords:
+You can import users from Firebase or Supabase while keeping their user IDs and existing passwords. Install the CLI first; it needs Node.js 22 or later:
 
 ```bash
+npm install -D https://docs.vybase.in/downloads/vybase-cli.tgz
+npx vybase login
 npx vybase import firebase --project prj_REPLACE_ME --users users.json --hash-config hash.json --data ./export
 ```
 
@@ -212,8 +211,7 @@ The best evaluation is to build the same small flow on two platforms: sign in, w
 
 - [Vybase pricing](https://vybase.in/pricing/)
 - [Firebase pricing](https://firebase.google.com/pricing) and [Firestore locations](https://firebase.google.com/docs/firestore/locations)
-- [Google Cloud Identity Platform pricing](https://cloud.google.com/identity-platform/pricing)
-- [Supabase pricing](https://supabase.com/pricing), [regions](https://supabase.com/docs/guides/platform/regions), and [phone login](https://supabase.com/docs/guides/auth/phone-login)
+- [Firebase: Google sign-in on the web](https://firebase.google.com/docs/auth/web/google-signin)
+- [Supabase pricing](https://supabase.com/pricing), [regions](https://supabase.com/docs/guides/platform/regions), and [Google login](https://supabase.com/docs/guides/auth/social-login/auth-google)
 - [Neon pricing](https://neon.com/pricing), [plan limits](https://neon.com/docs/introduction/plans), and [regions](https://neon.com/docs/introduction/regions)
 - [Appwrite pricing](https://appwrite.io/pricing) and [regions](https://appwrite.io/docs/products/network/regions)
-- [Twilio Verify pricing](https://www.twilio.com/en-us/verify/pricing)

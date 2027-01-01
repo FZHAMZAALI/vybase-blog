@@ -1,6 +1,6 @@
 ---
-title: "Vybase Authentication: Zero-Setup Google Sign-In, WhatsApp OTP, SMS OTP, and Passkeys"
-description: "Add Google, WhatsApp, SMS, email, and passkey sign-in to your app, secure user data with access rules, and compare the setup with Firebase, Supabase, and Twilio."
+title: "Vybase Authentication: Google, Passkeys, and Email Codes"
+description: "Add Google, email, and passkey sign-in to your app, protect user data with access rules, and compare the Google setup with Firebase and Supabase."
 pubDate: 2026-12-27T00:27:00Z
 category: Feature
 author: Hamza Ali
@@ -8,21 +8,29 @@ authorRole: "Founder & CEO, Vybase Platforms"
 featured: false
 cover: /images/articles/vybase-authentication-and-security-cover.png
 coverAlt: "Authentication and security — Vybase"
-updatedDate: 2026-12-31
+updatedDate: 2027-01-01
 points:
   - "Google sign-in works without a Google Cloud project: turn it on and call the SDK."
-  - "WhatsApp and SMS codes are built in, with no Twilio or WhatsApp Business account. Free has 10 of each a month, paid plans 300 SMS and 600 WhatsApp codes."
-  - "Passkeys, magic links, two-step sign-in and a ready-made login page are included."
+  - "Email codes, magic links, passkeys, two-step sign-in and a ready-made login page are included."
+  - "Access rules decide what each signed-in user can read and change."
   - "Passwords are stored as scrypt hashes, and leaked ones are refused."
 ---
 
-Authentication is often the first integration that delays a launch. You need a Google consent screen, an SMS provider, redirect URLs, session handling, and rules that stop one user from reading another user's data. Vybase Auth puts those pieces in the same project as your database and storage.
+Authentication is often the first integration that delays a launch. You need a Google consent screen, a way to send sign-in codes, redirect URLs, session handling, and rules that stop one user from reading another user's data. Vybase Auth puts those pieces in the same project as your database and storage.
 
-This guide covers Zero-Setup Google Sign-In, WhatsApp OTP, and SMS OTP first, then email passwords, passkeys, signing in with a Vybase account, and the security controls around them.
+This guide covers Zero-Setup Google Sign-In first, then email passwords and codes, passkeys, signing in with a Vybase account, and the security controls around them.
 
 ## Zero-Setup Google Sign-In
 
 Enable Google under your project's sign-in methods and call the SDK. Vybase's shared Google app handles the OAuth flow, so you do not need to create a Google Cloud project or copy a client secret.
+
+Install the JavaScript SDK:
+
+```bash
+npm install https://docs.vybase.in/downloads/vybase-js.tgz
+```
+
+Then start the sign-in:
 
 ```js
 import { createClient } from "@vybase/js";
@@ -41,67 +49,17 @@ The shared provider works for testing and production, with two trade-offs. The G
 
 GitHub, Microsoft, Facebook, and Discord are also available, either through Vybase's shared apps or your own provider credentials.
 
-![Overview: Google; WhatsApp and SMS; Passkeys; Access rules](https://blog.vybase.in/images/articles/vybase-authentication-and-security-overview.png)
+![Overview: Google; Email; Passkeys; Access rules](https://blog.vybase.in/images/articles/vybase-authentication-and-security-overview.png)
 
-## WhatsApp OTP and SMS OTP
+## How Google sign-in compares with Firebase and Supabase
 
-For users who prefer their phone number, send a one-time code over WhatsApp or SMS. You do not need a separate Twilio, MessageBird, or WhatsApp Business account. Use international phone number format.
+| Provider | What you set up for Google sign-in on the web |
+| --- | --- |
+| Vybase | Turn Google on. A shared Google app is ready, and your own Google client is optional |
+| [Firebase Authentication](https://firebase.google.com/docs/auth/web/google-signin) | Turn Google on in the Firebase console |
+| [Supabase Auth](https://supabase.com/docs/guides/auth/social-login/auth-google) | Create an OAuth client in Google Cloud, then enter its client ID and secret |
 
-```js
-const phone = "+919876543210";
-
-// WhatsApp
-let sent = await zyv.auth.signInWithOtp({ phone, channel: "whatsapp" });
-
-// Or SMS
-sent = await zyv.auth.signInWithOtp({ phone, channel: "sms" });
-
-if (sent.error) {
-  console.error(sent.error.code);
-}
-
-// After the user enters the code:
-const { data, error } = await zyv.auth.verifyOtp({ phone, code: input.value });
-```
-
-Offer WhatsApp and SMS as two choices in your interface. If the user requests a new phone code, the previous phone code is invalidated. Codes expire after 10 minutes, only a hash is stored, and five wrong guesses invalidate the code.
-
-| Messaging allowance per account | Free | Launch, Pro, Studio |
-| --- | ---: | ---: |
-| SMS per month | 10 | 300 |
-| WhatsApp codes per month | 10 | 600 |
-
-New apps on the shared service are limited to 20 SMS/WhatsApp codes per day until the background app check completes. After the monthly allowance, Vybase uses prepaid message packs and then wallet credit.
-
-| Additional messages | Price |
-| --- | ---: |
-| SMS starter pack, 1,000 (once per calendar month) | ₹269 |
-| SMS pack, 10,000 | ₹3,399 |
-| WhatsApp starter pack, 1,000 (once per calendar month) | ₹129 |
-| WhatsApp pack, 10,000 | ₹1,599 |
-| Wallet rate, SMS | ₹0.40 per message |
-| Wallet rate, WhatsApp | ₹0.20 per message |
-
-Message packs are valid for one year. The included free allowance is small by design: it is enough to integrate and test phone login, while production phone traffic needs a paid plan or prepaid messages.
-
-## How this compares with Firebase, Supabase, and Twilio
-
-| Provider | Google sign-in | SMS OTP | WhatsApp OTP |
-| --- | --- | --- | --- |
-| Vybase | Shared Google app, optional custom credentials | Built in | Built in |
-| Firebase Authentication | Enable Google in the Firebase console | Built in, billed per SMS on Blaze | Firebase's web phone-auth guide documents SMS; WhatsApp would need a separate integration |
-| Supabase Auth | Create your own Google Cloud OAuth client and enter its client ID and secret | Connect MessageBird, Twilio, Vonage, or another supported provider | Through Twilio or Twilio Verify |
-| Twilio Verify | Not a Google identity provider | Verification API plus channel fees | Verification API plus channel fees |
-
-Firebase also makes basic Google sign-in simple, so the setup advantage over Firebase is mainly in phone login. Supabase gives you a choice of SMS vendors, but you must open and configure that vendor account.
-
-Published prices checked on 27 December 2026:
-
-- **Firebase / Google Identity Platform:** [Google's pricing](https://cloud.google.com/identity-platform/pricing) lists SMS verification to India at $0.07 per SMS.
-- **Twilio Verify:** [Twilio](https://www.twilio.com/en-us/verify/pricing) charges $0.05 per successful verification plus channel fees. Channel charges can apply to delivery attempts even if the user never completes verification.
-- **Supabase:** [Supabase phone login](https://supabase.com/docs/guides/auth/phone-login) uses your SMS provider, so the provider's charges apply.
-
-Twilio is a dedicated communications platform and is a better fit if you need voice verification, many countries with detailed routing controls, or verification independent of your backend. Vybase is simpler when the code should directly create a user session in your app.
+I read both providers' own guides on 1 January 2027. Firebase is as quick as Vybase for basic Google sign-in. Supabase asks for your own Google client from the start. On Vybase you can begin with the shared app and add your own client before launch.
 
 ## Email, passwords, and magic links
 
@@ -129,7 +87,7 @@ await zyv.auth.signInWithMagicLink({
 });
 ```
 
-Passwords are stored as scrypt hashes, and leaked-password protection is on by default. Magic links work once and expire after 15 minutes. Opening the emailed link first shows a confirmation page, which prevents email scanners from consuming the link automatically.
+Email codes expire after 10 minutes, work once, and stop working after five wrong guesses. Passwords are stored as scrypt hashes, and leaked-password protection is on by default. Magic links work once and expire after 15 minutes. Opening the emailed link first shows a confirmation page, which prevents email scanners from consuming the link automatically.
 
 The SDK returns API errors as `{ data, error }`. Branch on `error.code`, for example `invalid_credentials`, `otp_invalid`, `rate_limited`, or `redirect_not_allowed`.
 
@@ -166,20 +124,22 @@ The hosted login page handles this flow automatically.
 
 ## Sign in with Vybase
 
-Your app can offer "Continue with Vybase" alongside other providers. The SDK provider identifier remains `zyvraon`:
+Your app can offer "Continue with Vybase" alongside other providers. The provider name in the SDK is `vybase`:
 
 ```js
 await zyv.auth.signInWithOAuth({
-  provider: "zyvraon",
+  provider: "vybase",
   redirectTo: "https://example.com/welcome",
 });
 ```
+
+Apps that already use the older provider name keep working without a change.
 
 For an application that is not otherwise using the Vybase SDK, register an OAuth app under Account → OAuth apps and use the OpenID Connect discovery document. Check the discovery document for the current issuer and endpoints rather than hard-coding them.
 
 ## Guest accounts and migration
 
-`zyv.auth.signInAnonymously()` creates a guest user with a real user ID. When the guest later links an email, phone number, or Google account with `linkIdentity`, the user ID stays the same, so their documents and files remain theirs. Guests who have not returned for 30 days are deleted by default.
+`zyv.auth.signInAnonymously()` creates a guest user with a real user ID. When the guest later links an email or a Google account with `linkIdentity`, the user ID stays the same, so their documents and files remain theirs. Guests who have not returned for 30 days are deleted by default.
 
 If you are moving from Firebase or Supabase, you can import existing users with their IDs and password hashes. Vybase checks the old hash at the first sign-in and replaces it, so users do not have to reset their passwords.
 
@@ -242,8 +202,4 @@ Enable sign-in methods in the [Vybase Console](https://console.vybase.in), read 
 ## Sources
 
 - [Firebase: Google sign-in on the web](https://firebase.google.com/docs/auth/web/google-signin)
-- [Firebase: phone authentication on the web](https://firebase.google.com/docs/auth/web/phone-auth)
-- [Google Cloud Identity Platform pricing](https://cloud.google.com/identity-platform/pricing)
 - [Supabase: Google login](https://supabase.com/docs/guides/auth/social-login/auth-google)
-- [Supabase: phone login](https://supabase.com/docs/guides/auth/phone-login)
-- [Twilio Verify pricing](https://www.twilio.com/en-us/verify/pricing)

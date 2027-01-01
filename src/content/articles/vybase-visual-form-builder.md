@@ -8,7 +8,7 @@ authorRole: "Founder & CEO, Vybase Platforms"
 featured: false
 cover: /images/articles/vybase-visual-form-builder-cover.png
 coverAlt: "Vybase Visual Form Builder — Vybase"
-updatedDate: 2026-12-31
+updatedDate: 2027-01-01
 points:
   - "Build a form from 15 templates by dragging fields, without code."
   - "It can have several pages, questions that depend on answers, and quizzes that mark themselves."
@@ -45,7 +45,7 @@ Open the **Event Registration** template. A useful registration flow has three p
 
 Insert page breaks between those groups. Respondents see a progress bar, and each step is validated before they continue. Use section headings and paragraph blocks to explain a group of questions.
 
-The builder has 14 input types and four layout elements:
+The builder has 15 input types and three layout elements:
 
 | Purpose | Elements |
 | --- | --- |

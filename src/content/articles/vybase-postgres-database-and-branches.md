@@ -8,10 +8,10 @@ authorRole: "Founder & CEO, Vybase Platforms"
 featured: false
 cover: /images/articles/vybase-postgres-database-and-branches-cover.png
 coverAlt: "Postgres, realtime, and branches — Vybase"
-updatedDate: 2026-12-31
+updatedDate: 2027-01-01
 points:
   - "A Vybase project has both on PostgreSQL: SQL tables and collections of JSON documents."
-  - "Use documents for live and offline data, and SQL for orders, stock and reports."
+  - "Use documents for data that must work offline, and SQL for orders, stock and reports. Both can update live."
   - "A new SQL table is closed to the app until you write its rules."
   - "Branches let you test a change of the structure before it reaches real data."
 ---
@@ -28,7 +28,8 @@ This article builds a small task app and shows when to use each part.
 | Structure | JSON documents, optional field types | Postgres tables, columns, constraints, views, indexes |
 | Best for | Feeds, profiles, nested content, offline-first mobile data | Orders, inventory, bookings, reporting joins |
 | Access control | Collection rules | Per-table rules; a table without rules is server-only |
-| Client realtime and offline | Yes | Use document collections when the client needs built-in live updates or offline sync |
+| Live updates in the app | Yes | Yes, for tables the user may read |
+| Offline sync | Yes | No, use document collections |
 
 ```text
 Web or Flutter app (publishable key + user session)
@@ -67,9 +68,11 @@ CREATE TABLE tasks (
 CREATE INDEX tasks_owner_id_idx ON tasks(owner_id);
 ```
 
-Apply pending migrations with the CLI:
+Install the CLI, sign in once, and apply pending migrations. The CLI needs Node.js 22 or later:
 
 ```bash
+npm install -D https://docs.vybase.in/downloads/vybase-cli.tgz
+npx vybase login
 npx vybase db migrate
 ```
 
@@ -82,6 +85,14 @@ auth.uid == doc.owner_id
 ```
 
 For inserts, check the new row with `data.owner_id`. When a signed-in user inserts a row into a table with an `owner_id` column, Vybase fills that column from the user's identity if it is missing.
+
+Install the JavaScript SDK in your app:
+
+```bash
+npm install https://docs.vybase.in/downloads/vybase-js.tgz
+```
+
+Then insert and read rows:
 
 ```js
 import { createClient } from "@vybase/js";
@@ -158,6 +169,14 @@ const sub = zyv.db.from("notes").subscribe((event) => {
 sub.unsubscribe();
 ```
 
+SQL tables work the same way. Each listener gets only the rows that the table's rules let that user read:
+
+```js
+const live = zyv.sql.from("tasks").subscribe((event) => {
+  console.log(event.type, event.row);
+});
+```
+
 For short-lived signals that should not be stored as documents, use channels:
 
 ```js
@@ -216,8 +235,6 @@ npx vybase branch merge add-priority
 ```
 
 Merging shows a preview before applying configuration, new SQL migrations, and changed function code. Data is never merged back. This differs from Neon branches, which can branch the data itself. Vybase's approach keeps customer records out of development environments, at the cost of requiring representative seed data.
-
-If you only need to run the backend on your own machine, `npx vybase dev` starts a local Vybase environment without Docker.
 
 ## Search, history, and recovery
 
